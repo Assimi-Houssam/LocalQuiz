@@ -1010,6 +1010,20 @@ export const choices_ar = [
       ],
     },
   ],
+
+    // otherqcnm questions
+  [
+    {
+      title: " الحديدية؟",
+      questionNumber: 1,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: false },
+        { id: "b", text: "نعم", isCorrect: true },
+      ],
+    },
+  ]
+
 ];
 
 export const choices_fr = [

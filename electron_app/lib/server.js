@@ -125,7 +125,13 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
           motif: req.body.define.motif.toLowerCase(),
           cin: req.body.define.cin.toLowerCase(),
         },
+        include: { results: { orderBy: { createdAt: "desc" }, take: 1 }, otherqcm: { orderBy: { createdAt: "desc" }, take: 1 } },
       });
+      if ( participant && participant.results.length > 0 && participant.otherqcm.length > 0) {
+        if (participant.results[0].result === true && participant.otherqcm[0].result === true) {
+          return res.status(200).json({ ok: true, message: "Results already submitted and correct." });
+        }
+      }
       if (!participant) {
         participant = await prisma.participant.create({
           data: {

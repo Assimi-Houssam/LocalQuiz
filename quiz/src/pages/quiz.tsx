@@ -21,7 +21,7 @@ function Quiz({ langue }: { langue: string }) {
   const choice = langue === "ar" ? choices_ar : choices_fr;
   const titles = langue === "ar" ? titles_ar : titles_fr;
   const QUESTIONS_PER_RULE1 = [4, 14, 4, 6, 9, 6, 7, 8, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
-  const QUESTIONS_PER_RULE = [4];
+  const QUESTIONS_PER_RULE = [4, 14, 4, 6, 9, 6, 7, 8, 4, 6, 1];
   const [rules, setRules] = useState<Answer[][]>(() =>
     QUESTIONS_PER_RULE1.map((count) => Array(count).fill(false))
   );
@@ -36,6 +36,30 @@ function Quiz({ langue }: { langue: string }) {
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
   const url = window.location.origin;
+  const otherqcmColumns = [
+    "qcm1",
+    "qcm2",
+    "qcm3",
+    "qcm4",
+    "qcm5",
+    "qcm6",
+    "qcm7",
+    "qcm8",
+    "qcm9",
+    "qcm10",
+  ] as const;
+  const lsgrcolumns = [
+    "lsgr1",
+    "lsgr2",
+    "lsgr3",
+    "lsgr4",
+    "lsgr5",
+    "lsgr6",
+    "lsgr7",
+    "lsgr8",
+    "lsgr9",
+    "lsgr10",
+  ] as const;
   
 
   useEffect(() => {
@@ -59,10 +83,22 @@ function Quiz({ langue }: { langue: string }) {
       });
       if (response.status === 200) {
         const respData = await response.json();
-        console.log(respData.lsgr[0]);
-        console.log(respData.otherqcm[0]);
-
+        const lsgrdata = respData.lsgr[0];
+        const rulestemp = [...rules];
+        lsgrcolumns.forEach((column, index) => {
+          if (lsgrdata[column] === true) {
+            rulestemp[index].fill(true);
+          }
+        });
+        const otherqcmdata = respData.otherqcm[0];
+        otherqcmColumns.forEach((column, index) => {
+          if (otherqcmdata[column] === true) {
+            rulestemp[index].fill(true);
+          }
+        });
+        setRules(rulestemp);
         setLoading(false);
+        console.log("Fetched and updated rules:", rules);
       } else {
         setLoading(false);
       }
@@ -91,6 +127,7 @@ function Quiz({ langue }: { langue: string }) {
     updatedrules: Answer[][]
   ) => {
     // Move to next rule if available
+    console.log("Rule completed. Updated rules:", currentRuleIndex);
     if (currentRuleIndex < QUESTIONS_PER_RULE.length - 1) {
       setCurrentRuleIndex((prev) => {
       const next = prev + 1;

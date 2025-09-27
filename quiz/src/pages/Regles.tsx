@@ -52,20 +52,18 @@ export default function Regles({
   useEffect(() => {
     function check(){
       setIsLoading(true);
-      for (let i = 0; i < questions.length; i++) {
-        console.log("questions[", i, "]", questions[i]);
-        if (questions[i] === false) {
-          setIsLoading(false);
-          return;
-        }
+      console.log("Checking questions:", questions);
+      if (questions.every((q) => q === true)) {
+        console.log("All questions answered correctly");
+        setIsLoading(false);
+        onRuleComplete?.(rule);
       }
       setIsLoading(false);
-      onRuleComplete?.(rule);
     }
 
     check();
 
-  }, []);
+  }, [title, questions]);
 
 
 
