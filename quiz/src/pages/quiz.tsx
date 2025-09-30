@@ -32,7 +32,7 @@ function Quiz({ langue }: { langue: string }) {
     cin: "",
     motif: "",
   });
-  const [currentRuleIndex, setCurrentRuleIndex] = useState(10``);
+  const [currentRuleIndex, setCurrentRuleIndex] = useState(10);
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
