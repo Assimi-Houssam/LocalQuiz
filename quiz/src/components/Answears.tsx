@@ -39,7 +39,6 @@ export default function Answers({ choices, onNext, questionNumber }: Props) {
       setSelectedAnswer(null);
     }
 
-    // TODO: Implement your logic here
   };
 
   const getChoiceStyle = (isSelected: boolean) => {

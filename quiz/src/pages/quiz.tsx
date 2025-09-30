@@ -4,6 +4,7 @@ import Define from "../pages/Define";
 import { choices_ar, choices_fr } from "../utils/Corected1";
 
 import { titles_ar, titles_fr } from "../utils/titles";
+import Qcm from "./Qcm";
 
 export type Answer = boolean | null;
 
@@ -31,7 +32,7 @@ function Quiz({ langue }: { langue: string }) {
     cin: "",
     motif: "",
   });
-  const [currentRuleIndex, setCurrentRuleIndex] = useState(-1);
+  const [currentRuleIndex, setCurrentRuleIndex] = useState(10``);
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
@@ -91,9 +92,11 @@ function Quiz({ langue }: { langue: string }) {
           }
         });
         const otherqcmdata = respData.otherqcm[0];
+        console.log("Other QCM data:", otherqcmdata);
         otherqcmColumns.forEach((column, index) => {
           if (otherqcmdata[column] === true) {
-            rulestemp[index].fill(true);
+            console.log(`Other QCM ${column} is true at index ${index}`);
+            rulestemp[index + 10].fill(true);
           }
         });
         setRules(rulestemp);
@@ -184,7 +187,7 @@ function Quiz({ langue }: { langue: string }) {
             fetchData(data);
           }}
         />
-      ) : currentRuleIndex < QUESTIONS_PER_RULE.length && !finished ? (
+      ) : currentRuleIndex < 10 && !finished ? (
         <Regles
           setAnswer={setAnswer}
           questions={rules[currentRuleIndex]}
@@ -194,9 +197,23 @@ function Quiz({ langue }: { langue: string }) {
           onRuleComplete={handleRuleComplete}
           rule={rules}
         />
+      ) : currentRuleIndex < 20 && !finished ? (
+       <Qcm
+         setAnswer={setAnswer}
+         questions={rules[currentRuleIndex]}
+         title={titles[currentRuleIndex]}
+         choices={choice[currentRuleIndex] as unknown as any}
+         regleIndex={currentRuleIndex + 1}
+         onRuleComplete={handleRuleComplete}
+         rule={rules}
+       />
       ) : (
         <div className="p-4 flex justify-center items-center min-h-screen">
-          the next qcm
+          <div className="text-xl font-bold">
+            {langue === "ar"
+              ? "شكرا لمشاركتك! لقد أكملت الاختبار."
+              : "Merci pour votre participation ! Vous avez terminé le quiz."}
+          </div>
         </div>
       )}
     </>
