@@ -196,6 +196,7 @@ function Quiz({ langue }: { langue: string }) {
           regleIndex={currentRuleIndex + 1}
           onRuleComplete={handleRuleComplete}
           rule={rules}
+          arabic={langue === "ar"}
         />
       ) : currentRuleIndex < 20 && !finished ? (
        <Qcm
@@ -206,6 +207,7 @@ function Quiz({ langue }: { langue: string }) {
          regleIndex={currentRuleIndex + 1}
          onRuleComplete={handleRuleComplete}
          rule={rules}
+         arabic={langue === "ar"}
        />
       ) : (
         <div className="p-4 flex justify-center items-center min-h-screen">

@@ -29,6 +29,7 @@ interface Props {
   regleIndex?: number;
   onRuleComplete?: (updatedRules: Answer[][]) => void;
   rule: Answer[][];
+  arabic?: boolean;
 }
 
 export default function Qcm({
@@ -39,6 +40,7 @@ export default function Qcm({
   regleIndex,
   onRuleComplete,
   rule,
+  arabic
 }: Props) {
   let rules = questions;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -153,21 +155,39 @@ export default function Qcm({
     }
   };
 
-  if (showFailureMessage) {
+ if (showFailureMessage) {
     return (
-      <div className="p-4 flex justify-center items-center min-h-screen">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
-            <h2 className="text-xl font-bold mb-2">
-            Vous avez échoué à la règle {regleIndex} - Essai {retryCount}
-            </h2>
-          <button
-            onClick={handleRetryStart}
-            className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
-          >
-            Recommencer l'essai {retryCount}
-          </button>
-        </div>
-      </div>
+      <>
+        {arabic ? (
+          <div className="p-4 flex justify-center items-center min-h-screen">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
+                <h2 className="text-xl font-bold mb-2">
+                فشلت في القاعدة {regleIndex} - المحاولة {retryCount}
+                </h2>
+              <button
+                onClick={handleRetryStart}
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+              >
+                ابدأ المحاولة {retryCount}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 flex justify-center items-center min-h-screen">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
+              <h2 className="text-xl font-bold mb-2">
+                You failed in règle {regleIndex} - Retry {retryCount}
+              </h2>
+              <button
+                onClick={handleRetryStart}
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+              >
+                Start Retry {retryCount}
+              </button>
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 

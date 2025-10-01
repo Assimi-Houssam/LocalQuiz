@@ -29,6 +29,7 @@ interface Props {
   regleIndex?: number;
   onRuleComplete?: (updatedRules: Answer[][]) => void;
   rule: Answer[][];
+  arabic?: boolean;
 }
 
 export default function Regles({
@@ -39,6 +40,7 @@ export default function Regles({
   regleIndex,
   onRuleComplete,
   rule,
+  arabic,
 }: Props) {
   let rules = questions;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -50,7 +52,7 @@ export default function Regles({
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    function check(){
+    function check() {
       setIsLoading(true);
       console.log("Checking questions:", questions);
       if (questions.every((q) => q === true)) {
@@ -62,10 +64,7 @@ export default function Regles({
     }
 
     check();
-
   }, [title, questions]);
-
-
 
   const handleNext = async (
     _selectedAnswer: string | null,
@@ -82,8 +81,10 @@ export default function Regles({
       const newWrong = [...wrongAnswers, currentQuestionIndex];
       setWrongAnswers(newWrong);
     }
-    if(isCorrect && isRetryPhase){
-      const filteredWrong = wrongAnswers.filter(index => index !== currentQuestionIndex);
+    if (isCorrect && isRetryPhase) {
+      const filteredWrong = wrongAnswers.filter(
+        (index) => index !== currentQuestionIndex
+      );
       setWrongAnswers(filteredWrong);
     }
 
@@ -100,7 +101,7 @@ export default function Regles({
         setCurrentRetryIndex(0);
         setShowFailureMessage(false);
         setCurrentQuestionIndex(0);
-        onRuleComplete?.( updatedRules);
+        onRuleComplete?.(updatedRules);
       } else {
         // There are wrong answers
         if (!isRetryPhase) {
@@ -136,7 +137,7 @@ export default function Regles({
               setRetryCount(0);
               setCurrentRetryIndex(0);
               console.log("Final result after retries", finalAllCorrect);
-              onRuleComplete?.( updatedRules);
+              onRuleComplete?.(updatedRules);
             }
           }
         }
@@ -155,19 +156,37 @@ export default function Regles({
 
   if (showFailureMessage) {
     return (
-      <div className="p-4 flex justify-center items-center min-h-screen">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
-          <h2 className="text-xl font-bold mb-2">
-            You failed in règle {regleIndex} - Retry {retryCount}
-          </h2>
-          <button
-            onClick={handleRetryStart}
-            className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
-          >
-            Start Retry {retryCount}
-          </button>
-        </div>
-      </div>
+      <>
+        {arabic ? (
+          <div className="p-4 flex justify-center items-center min-h-screen">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
+                <h2 className="text-xl font-bold mb-2">
+                فشلت في القاعدة {regleIndex} - المحاولة {retryCount}
+                </h2>
+              <button
+                onClick={handleRetryStart}
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+              >
+                ابدأ المحاولة {retryCount}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 flex justify-center items-center min-h-screen">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
+              <h2 className="text-xl font-bold mb-2">
+                You failed in règle {regleIndex} - Retry {retryCount}
+              </h2>
+              <button
+                onClick={handleRetryStart}
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+              >
+                Start Retry {retryCount}
+              </button>
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 
