@@ -14,7 +14,7 @@ export default function Thequiz() {
       className={`transition-all duration-300 ${
         isFullscreen
           ? "fixed inset-0 z-50 bg-white "
-          : "bg-white rounded-xl drop-shadow-xl border border-gray-200 m-4 overflow-hidden mt-8"
+          : "bg-white rounded-xl drop-shadow-xl border border-gray-200 m-3 overflow-hidden mt-8 ml-10"
       }`}
     >
       {/* Card Header with Fullscreen Toggle */}

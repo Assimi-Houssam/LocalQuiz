@@ -85,18 +85,46 @@ function App() {
   };
 
   const handleSyncNow = () => {
-    setNeedlogin(true);
+    if(window?.api?.isloggedin){
+      window.api.isloggedin().then((response) => {
+        console.log("Login status for sync:", response);
+        if (!response.logged_in) {
+          toast.error("Vous devez être connecté pour synchroniser.");
+          setNeedlogin(true);
+          return;
+        }
+      });
+    }
+    if ( window.api?.syncNow ) {
+      window.api.syncNow().then((response) => {
+        if (response.success) {
+          toast.success("Synchronisation réussie.");
+        } else {
+          toast.error(response.message + " hhh" || "Échec de la synchronisation.");
+        }
+      });
+    }
+    
+
+
   };
 
   const handleLogin = async (email: string, password: string) => {
     console.log("Login attempt:", email, password);
-    // Here you would typically make an API call to authenticate
-    // For now, we'll just simulate a successful login
     try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // For demo purposes, accept any email/password
+      if ( window.api?.login ) {
+        const response = await window.api.login(email, password);
+        console.log("Login response:", response);
+        if (response.success) {
+          setNeedlogin(false);
+          setLog_in_out(true);
+          toast.success("Login successful!");
+        } else {
+          toast.error(response.message || "Login failed. Please try again.");
+          setNeedlogin(false);
+          return;
+        }
+      }
       console.log("Login successful");
       setNeedlogin(false);
     } catch (error) {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "LocalQuizHub electron desktop app",
   "license": "ISC",
-  "author": "",
+  "author": "houssam assimi assimihousssam@gmail.com",
   "type": "commonjs",
   "main": "main.js",
   "scripts": {
@@ -22,6 +22,7 @@
   "dependencies": {
     "@prisma/client": "^6.15.0",
     "@prisma/engines-version": "^6.17.0-6.7094b62bbd6bbc778403e89cdbcbfe598503ed9b",
+    "axios": "^1.12.2",
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
@@ -81,7 +82,9 @@
       "target": [
         {
           "target": "zip",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "assets/logo.ico",

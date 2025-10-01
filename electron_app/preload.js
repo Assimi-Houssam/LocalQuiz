@@ -14,6 +14,8 @@ contextBridge.exposeInMainWorld("api", {
   getSystemInfo: () => ipcRenderer.invoke("get-system-info"),
   loggedout: () => ipcRenderer.invoke("logout"),
   isloggedin: () => ipcRenderer.invoke("is-logged-in"),
+  login: (email, password) => ipcRenderer.invoke("login", email, password),
+  syncNow: () => ipcRenderer.invoke("sync-now"),
 
   // Listen for debug events from main process
   onMainDebugLog: (callback) => {

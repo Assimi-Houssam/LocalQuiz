@@ -156,7 +156,7 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
           const response = await window.api.getParticipant(sessionId);
           console.log("Fetched LSGR data:", response);
           setData(response);
-          setData(mockdata);
+          // setData(mockdata);
         }
       } catch (error) {
         console.error("Error fetching LSGR data:", error);
@@ -178,7 +178,7 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
   };
 
   return (
-    <div className="bg-gradient-to-br from-gray-400 to-white rounded-xl shadow-xl p-6 relative">
+    <div className="bg-gray-100 rounded-xl shadow-xl p-6 relative">
       <div className="flex items-center justify-center mb-8">
         <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
           {data && data.sessionName} - LSGR Results

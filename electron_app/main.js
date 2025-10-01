@@ -1,6 +1,7 @@
 require("dotenv").config();
 const { app } = require("electron");
 const {startCron, stopCron} = require("./lib/cronjob");
+const path = require("path");
 
 // Import our modular components
 const { debugLog } = require("./lib/debug");
@@ -19,6 +20,15 @@ const { HTTP_PORT, QUIZ_DIST, ADMIN_DIST } = getPaths();
 
 // App lifecycle
 if (!app.requestSingleInstanceLock()) app.quit();
+
+// Set app metadata
+app.setAboutPanelOptions({
+  applicationName: "LocalQuizHub",
+  applicationVersion: "1.0.0",
+  copyright: "Copyright © 2025 houssam assimi",
+  authors: ["houssam assimi"],
+  iconPath: path.join(__dirname, "assets", "logo.png")
+});
 
 app.whenReady().then(async () => {
   debugLog("info", "=== 🚀 App Startup Debug Info ===");

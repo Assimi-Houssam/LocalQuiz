@@ -46,6 +46,9 @@ declare global {
       server_info: (serverUrl : string ) => Promise<{ success: boolean; }>;
       loggedout: () => Promise<{success: boolean;}>;
       isloggedin: () => Promise<{logged_in: boolean;}>;
+      login: (email: string, password: string) => Promise<{success: boolean; message?: string;}>;
+      syncNow: () => Promise<{success: boolean; message?: string;}>;
+
      
       getParticipant(sessionId: string): Promise<any>;
 

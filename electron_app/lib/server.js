@@ -176,6 +176,12 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
           result: req.body.otherqcmResult,
         },
       });
+      if ( session.synced ) {
+      await prisma.session.update({
+        where: { id: session.id },
+        data: { synced : false },
+      });
+    }
       debugLog("info", "Result saved for participant:", participant.id);
       return res.json({ ok: true });
     } catch (err) {
