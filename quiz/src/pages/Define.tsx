@@ -1,6 +1,12 @@
 import { useState } from "react";
 
-type Motif = "" | "motif1" | "motif2" | "motif3";
+type Motif =
+  | ""
+  | "Nouveau recrue"
+  | "recyclage"
+  | "Soutraitant"
+  | "anapec"
+  | "interimaire";
 
 interface DefineData {
   name: string;
@@ -21,13 +27,29 @@ export default function Define({ onStart }: Props) {
     motif: "",
   });
 
-  const motifOptions: Motif[] = ["", "motif1", "motif2", "motif3"];
+  const motifOptions: Motif[] = [
+    "",
+    "recyclage",
+    "Nouveau recrue",
+  ];
+
+  const motifOptionsExtern: Motif[] = ["", "anapec", "interimaire", "Soutraitant"];
 
   const update = (k: keyof DefineData, v: string) => {
-    setForm((s) => ({ ...s, [k]: v }));
+    setForm((s) => {
+      // if company changes, reset motif
+      if (k === "company" && v !== s.company) {
+        return { ...s, [k]: v, motif: "" };
+      }
+      return { ...s, [k]: v };
+    });
   };
 
-  const canStart = form.name.trim() !== "" && form.cin.trim() !== "";
+  const canStart =
+    form.name.trim() !== "" &&
+    form.cin.trim() !== "" &&
+    form.motif !== "" &&
+    form.company.trim() !== "";
 
   return (
     <div className="max-w-xl mx-auto p-6">
@@ -40,19 +62,44 @@ export default function Define({ onStart }: Props) {
         <input
           value={form.name}
           onChange={(e) => update("name", e.target.value)}
+          required
           className="w-full border px-3 py-2 rounded"
           placeholder="Full name"
         />
       </label>
 
-      <label className="block mb-2">
+      <label className="block mb-4">
         <div className="text-sm mb-1">societe</div>
-        <input
-          value={form.company}
-          onChange={(e) => update("company", e.target.value)}
+        <select
+          value={
+            form.company === "extern" ||
+            (form.company !== "sonasid" && form.company !== "")
+              ? "extern"
+              : form.company
+          }
+          onChange={(e) => {
+            if (e.target.value === "extern") {
+              update("company", "extern");
+            } else {
+              update("company", e.target.value);
+            }
+          }}
           className="w-full border px-3 py-2 rounded"
-          placeholder="societe"
-        />
+        >
+          <option value="">-- select company --</option>
+          <option value="sonasid">sonasid</option>
+          <option value="extern">extern</option>
+        </select>
+        {(form.company === "extern" ||
+          (form.company !== "" && form.company !== "sonasid")) && (
+          <input
+            value={form.company === "extern" ? "" : form.company}
+            onChange={(e) => update("company", e.target.value)}
+            className="w-full border px-3 py-2 rounded mt-2"
+            placeholder="Enter company name"
+            required
+          />
+        )}
       </label>
 
       <label className="block mb-2">
@@ -72,11 +119,13 @@ export default function Define({ onStart }: Props) {
           onChange={(e) => update("motif", e.target.value)}
           className="w-full border px-3 py-2 rounded"
         >
-          {motifOptions.map((m) => (
-            <option key={m} value={m}>
-              {m === "" ? "-- select motif --" : m}
-            </option>
-          ))}
+          {(form.company === "sonasid" ? motifOptions : motifOptionsExtern).map(
+            (m) => (
+              <option key={m} value={m}>
+                {m === "" ? "-- select motif --" : m}
+              </option>
+            )
+          )}
         </select>
       </label>
 

@@ -120,7 +120,7 @@ export default function Regles({
             // Completed all wrong questions in this retry round
             const stillWrong = rules.some((answer) => answer === false);
 
-            if (stillWrong && retryCount < 3) {
+            if (stillWrong && retryCount < 2) {
               // Start next retry round
               setRetryCount(retryCount + 1);
               setCurrentRetryIndex(0);

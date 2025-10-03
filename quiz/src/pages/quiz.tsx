@@ -8,7 +8,14 @@ import Qcm from "./Qcm";
 
 export type Answer = boolean | null;
 
-type Motif = "" | "motif1" | "motif2" | "motif3";
+
+type Motif =
+  | ""
+  | "Nouveau recrue"
+  | "recyclage"
+  | "Soutraitant"
+  | "anapec"
+  | "interimaire";
 
 export interface define {
   name: string;
@@ -22,17 +29,18 @@ function Quiz({ langue }: { langue: string }) {
   const choice = langue === "ar" ? choices_ar : choices_fr;
   const titles = langue === "ar" ? titles_ar : titles_fr;
   const QUESTIONS_PER_RULE1 = [4, 14, 4, 6, 9, 6, 7, 8, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
-  const QUESTIONS_PER_RULE = [4, 14, 4, 6, 9, 6, 7, 8, 4, 6, 1];
   const [rules, setRules] = useState<Answer[][]>(() =>
     QUESTIONS_PER_RULE1.map((count) => Array(count).fill(false))
   );
+  const [retrycount, setRetrycount] = useState(0);
+  const [retry, setRetry] = useState(false);
   const [_dfine, setDefine] = useState<define>({
     name: "",
     company: "",
     cin: "",
     motif: "",
   });
-  const [currentRuleIndex, setCurrentRuleIndex] = useState(10);
+  const [currentRuleIndex, setCurrentRuleIndex] = useState(-1);
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
@@ -126,17 +134,25 @@ function Quiz({ langue }: { langue: string }) {
     });
   };
 
+  const handleretry = (result: boolean) => {
+    if (retrycount < 3 && !result) {
+      console.log("Retrying... attempt", retrycount + 1);
+      setRetrycount(retrycount + 1);
+      setRetry(true);
+      return true;
+    }
+    return false;
+  };
+
   const handleRuleComplete = async (
     updatedrules: Answer[][]
   ) => {
     // Move to next rule if available
-    console.log("Rule completed. Updated rules:", currentRuleIndex);
-    if (currentRuleIndex < QUESTIONS_PER_RULE.length - 1) {
-      setCurrentRuleIndex((prev) => {
-      const next = prev + 1;
-        return next;
-      });
+    if (currentRuleIndex < QUESTIONS_PER_RULE1.length - 1) {
+      setCurrentRuleIndex(currentRuleIndex + 1);
+      console.log("Moving to next rule:", currentRuleIndex);
     } else {
+      console.log("All rules completed, submitting results...");
       const result = updatedrules.map((rule) =>
         rule.every((ans) => ans === true)
       );
@@ -144,6 +160,9 @@ function Quiz({ langue }: { langue: string }) {
         result.length >= 10 && result.slice(0, 10).every((r) => r === true);
       const otherqcmResult =
         result.length >= 20 && result.slice(10, 20).every((r) => r === true);
+        console.log("LSGR Result:", otherqcmResult);
+      if ( handleretry(otherqcmResult))
+          return;
       const payload = {
         sessionId: myParam,
         define: _dfine,
@@ -179,6 +198,23 @@ function Quiz({ langue }: { langue: string }) {
     );
   } 
 
+
+  if (retry) {
+    return (
+      <div className="p-4 flex justify-center items-center min-h-screen">
+        <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
+        <div className="text-xl font-bold flex">
+          {langue === "ar"
+            ? "فشلت في الإجابة على السؤال. يرجى المحاولة مرة أخرى."
+            : "Vous avez échoué à répondre à la question. Veuillez réessayer."}
+        </div>
+        <button className=" m-6 p-2 border-2 rounded-2xl bg-orange-500 text-white hover:bg-orange-600 "
+        onClick={() => {setRetry(false) ; setCurrentRuleIndex(10)}}> {langue === "ar" ? "إعادة المحاولة" : "Réessayer"}</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       {currentRuleIndex == -1 && !finished ? (
@@ -193,7 +229,7 @@ function Quiz({ langue }: { langue: string }) {
           questions={rules[currentRuleIndex]}
           title={titles[currentRuleIndex]}
           choices={choice[currentRuleIndex] as unknown as any}
-          regleIndex={currentRuleIndex + 1}
+          regleIndex={currentRuleIndex +1}
           onRuleComplete={handleRuleComplete}
           rule={rules}
           arabic={langue === "ar"}

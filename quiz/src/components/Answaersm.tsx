@@ -37,16 +37,25 @@ export default function MultipleAnswers({ choices, onNext, questionNumber }: Pro
     if (!selectedAnswer) {
       return;
     }
-
     const selectedChoices = choices.filter((choice) =>
       selectedAnswer?.includes(choice.id)
     );
-    const isCorrect = selectedChoices.every((choice) => choice.isCorrect);
-
+    if (selectedChoices.every((choice) => choice.isCorrect)) {
+      // All selected choices are correct
+      if (selectedChoices.length === choices.filter(c => c.isCorrect).length) {
+        // And the number of selected choices matches the number of correct choices
+        if (onNext) {
+          onNext(selectedAnswer, true);
+          setSelectedAnswer(null);
+        }
+        return;
+      }
+    }
     if (onNext) {
-      onNext(selectedAnswer, isCorrect);
+      onNext(selectedAnswer, false);
       setSelectedAnswer(null);
     }
+
 
   };
 
