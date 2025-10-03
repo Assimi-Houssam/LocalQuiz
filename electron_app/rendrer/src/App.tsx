@@ -1,3 +1,5 @@
+// uncomment code to activate debug panel
+
 import { useState, useEffect } from "react";
 import "./App.css";
 import Navbar from "./layout/Layouts";
@@ -5,25 +7,27 @@ import Thequiz from "./pages/Thequiz";
 import CreateSession from "./pages/Createsession";
 import Getsession from "./pages/Getsession";
 import Login from "./components/Login";
-import { DebugPanel } from "./components/DebugPanel";
+// import { DebugPanel } from "./components/DebugPanel";
 import toast, { Toaster } from "react-hot-toast";
 
 function App() {
   const [page, setPage] = useState("create");
   const [needlogin, setNeedlogin] = useState(false);
   const [pageKey, setPageKey] = useState(0); // counter to force remount
-  const [showDebugPanel, setShowDebugPanel] = useState(false);
+  // const [showDebugPanel, setShowDebugPanel] = useState(false);
   const [log_in_out , setLog_in_out] = useState(false);
 
+  
+
   // Listen for debug panel keyboard shortcut from main process
-  useEffect(() => {
-    if (window.api?.onShowDebugPanel) {
-      const unsubscribe = window.api.onShowDebugPanel(() => {
-        setShowDebugPanel(true);
-      });
-      return unsubscribe;
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (window.api?.onShowDebugPanel) {
+  //     const unsubscribe = window.api.onShowDebugPanel(() => {
+  //       setShowDebugPanel(true);
+  //     });
+  //     return unsubscribe;
+  //   }
+  // }, []);
 
   // need useEffect for checking if he is logged in or not todo
   useEffect(() => {
@@ -38,23 +42,23 @@ function App() {
   }, []);
 
   // Listen for keyboard shortcuts
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // Ctrl+Shift+D to show debug panel
-      if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "d") {
-        event.preventDefault();
-        setShowDebugPanel(true);
-      }
-      // Escape to close debug panel
-      if (event.key === "Escape" && showDebugPanel) {
-        event.preventDefault();
-        setShowDebugPanel(false);
-      }
-    };
+  // useEffect(() => {
+  //   const handleKeyDown = (event: KeyboardEvent) => {
+  //     // Ctrl+Shift+D to show debug panel
+  //     if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "d") {
+  //       event.preventDefault();
+  //       setShowDebugPanel(true);
+  //     }
+  //     // Escape to close debug panel
+  //     if (event.key === "Escape" && showDebugPanel) {
+  //       event.preventDefault();
+  //       setShowDebugPanel(false);
+  //     }
+  //   };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showDebugPanel]);
+  //   window.addEventListener("keydown", handleKeyDown);
+  //   return () => window.removeEventListener("keydown", handleKeyDown);
+  // }, [showDebugPanel]);
 
   const handleCreateSession = () => {
     setPage("create");
@@ -175,10 +179,10 @@ function App() {
         {page === "get" && <Getsession key={`get-${pageKey}`} />}
       </Navbar>
       {/* Debug Panel */}
-      <DebugPanel
+      {/* <DebugPanel
         isVisible={showDebugPanel}
         onClose={() => setShowDebugPanel(false)}
-      />
+      /> */}
       <Toaster
       position="bottom-right"
       reverseOrder={false} />

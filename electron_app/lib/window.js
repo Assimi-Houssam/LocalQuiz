@@ -58,14 +58,19 @@ async function createWindow() {
 
   const win = new BrowserWindow({
     width: 1400,
-    height: 800,
+    height: 900,
     frame: true, 
     titleBarStyle: "default",
     titleBarOverlay: {
       color: "#2f2f2f",
       symbolColor: "#ded5d5",
+      height: 44,
     },
     resizable: false,
+    maximizable: false,
+    minimizable: true,
+    fullscreenable: true,
+    fullscreen: false,
     icon: appIcon || undefined,
     webPreferences: {
       preload: path.join(__dirname, "..", "preload.js"),

@@ -23,10 +23,10 @@ const SessionForm: React.FC<SessionFormProps> = ({ onCreateSession }) => {
     <div className="space-y-6">
       <div className="text-center">
         <h2 className="text-xl font-semibold text-gray-800 mb-2">
-          Start a New Session
+          Démarrer une nouvelle session
         </h2>
         <p className="text-gray-600">
-          Enter a name for your session to generate a QR code
+          Entrez un nom pour votre session afin de générer un code QR
         </p>
       </div>
 
@@ -36,7 +36,7 @@ const SessionForm: React.FC<SessionFormProps> = ({ onCreateSession }) => {
             htmlFor="sessionName"
             className="block text-sm font-medium text-gray-700 mb-2"
           >
-            Session Name
+            Nom de la session
           </label>
           <input
             type="text"
@@ -58,10 +58,10 @@ const SessionForm: React.FC<SessionFormProps> = ({ onCreateSession }) => {
             {isLoading ? (
                 <div className="flex items-center justify-center space-x-2">
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Creating Session...</span>
+                    <span>Création de la session...</span>
                 </div>
             ) : (
-                "Create Session"
+                "Créer une session"
             )}
         </button>
       </form>

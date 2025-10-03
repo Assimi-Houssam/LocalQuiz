@@ -74,7 +74,7 @@ const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({
             isFullscreen ? "text-3xl" : "text-xl"
           }`}
         >
-          Session Created!
+          Session créée !
         </h2>
         <p
           className={`text-gray-600 ${isFullscreen ? "text-xl" : "text-base"}`}

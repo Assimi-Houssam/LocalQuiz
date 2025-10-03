@@ -219,8 +219,9 @@ function setupIpcHandlers() {
           where: { id: user.id },
           data: {
             token: response.data.token,
-            teacher: response.data.teacher || 'test',
-            site: response.data.Site || 'test',
+            teacher: response.data.teacher || null,
+            site: response.data.Site || null,
+            userId: response.data.userId || null,
           },
         });
         return { success: true };
@@ -280,6 +281,7 @@ function setupIpcHandlers() {
     let user;
     try {
       user = await prisma.user.findFirst();
+      console.log("Syncing data for user:", user);
       if (!user || !user.url || !user.token  || !user.site) {
         return {
           success: false,
@@ -307,6 +309,7 @@ function setupIpcHandlers() {
 
       for (const session of sessions) {
         const sessionPayload = {
+          userId: user.userId,
           sessionId: session.sessionId,
           sessionName: session.name,
           data: session.participants.map((participant) => ({

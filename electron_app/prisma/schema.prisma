@@ -15,6 +15,7 @@ model user {
   site   String?
   teacher String?
   url    String?
+  userId String?
 }
 
 model Session {
