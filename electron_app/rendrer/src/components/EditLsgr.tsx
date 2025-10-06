@@ -58,10 +58,23 @@ const UpdateParticipant: React.FC<UpdateParticipantProps> = ({
 
   const handleSubmit = async () => {
     setLoading(true);
-    toast.success("Participant updated successfully!");
-    onSubmit(formData);
-    cancel();
+    if (window && window.api) {
+      const resp = await window.api.updateParticipant(formData);
+      if (resp && resp.success) {
+        toast.success("Participant updated successfully!");
+        onSubmit(formData);
+        cancel();
+        setLoading(false);
+        return;
+      }
+      toast.error(resp.message || "Failed to update participant. Please try again.");
+      setLoading(false);
+      cancel();
+      return;
+    }
+    toast.error("Failed to update participant. Please try again.");
     setLoading(false);
+    cancel();
   };
 
   const renderField = (

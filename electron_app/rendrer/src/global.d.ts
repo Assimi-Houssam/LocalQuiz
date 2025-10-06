@@ -50,6 +50,7 @@ declare global {
       syncNow: () => Promise<{success: boolean; message?: string;}>;
       onAuthRequired: (callback: (payload: { reason?: string } | any) => void) => () => void;
       getParticipant(sessionId: string): Promise<any>;
+      updateParticipant(payload: { id: string; name: string; company: string; cin: string; motif: string; }): Promise<any>;
 
       //bare title handling
       closeApp: () => Promise<void>;

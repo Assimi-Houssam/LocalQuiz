@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld("api", {
     ipcRenderer.on("auth-required", listener);
     return () => ipcRenderer.removeAllListeners("auth-required", listener);
   },
+  updateParticipant: (payload) => ipcRenderer.invoke('update-participant', payload),
   
 
   //bare title handling

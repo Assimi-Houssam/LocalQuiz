@@ -30,7 +30,7 @@ export default function BarTitle() {
     >
       <img src={logo} alt="bar" className="h-auto w-auto" />
       <div className=" w-screen text-center font-serif italic tracking-widest text-lg select-none">
-        Sonasid
+        Sonasid LSGR
       </div>
 
       <div
