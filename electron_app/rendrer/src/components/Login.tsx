@@ -23,8 +23,10 @@ function Login({ onLogin, onCancel }: LoginProps) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-start justify-center z-50 ">
-      <div className="bg-white rounded-lg shadow-xl w-96 mt-16 animate-slide-down">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-start justify-center z-50 "
+    onClick={onCancel}>
+      <div className="bg-white rounded-lg shadow-xl w-96 mt-16 animate-slide-down"
+      onClick={(e) => e.stopPropagation()}>
         <div className="p-6">
           {/* Header */}
           <div className="text-center mb-6">

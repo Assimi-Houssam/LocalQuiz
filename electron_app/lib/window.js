@@ -29,6 +29,8 @@ function setupAppIcon() {
   return appIcon;
 }
 
+let mainWindow = null;
+
 // Create BrowserWindow and load admin UI
 async function createWindow() {
   const appIcon = setupAppIcon();
@@ -56,18 +58,19 @@ async function createWindow() {
     loadUrl = "about:blank";
   }
 
+
+  //1280×720 or 1366x768
   const win = new BrowserWindow({
-    width: 1400,
-    height: 900,
-    frame: true, 
-    titleBarStyle: "default",
-    titleBarOverlay: {
-      color: "#2f2f2f",
-      symbolColor: "#ded5d5",
-      height: 44,
-    },
+    width: 1366,
+    height: 768,
+    titleBarStyle: "hidden",
+    // titleBarOverlay: {
+    //   color: "#2f2f2f",
+    //   symbolColor: "#ded5d5",
+    //   height: 44,
+    // },
     resizable: false,
-    maximizable: false,
+    maximizable: true,
     minimizable: true,
     fullscreenable: true,
     fullscreen: false,
@@ -115,11 +118,19 @@ async function createWindow() {
     win.webContents.send("initial-debug-logs", getDebugLogs());
   });
 
+
   await win.loadURL(loadUrl);
+  mainWindow = win;
   return win;
 }
+
+function getMainWindow() {
+  return mainWindow;
+}
+
 
 module.exports = {
   createWindow,
   setupAppIcon,
+  getMainWindow,
 };

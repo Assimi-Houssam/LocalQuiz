@@ -48,9 +48,13 @@ declare global {
       isloggedin: () => Promise<{logged_in: boolean;}>;
       login: (email: string, password: string) => Promise<{success: boolean; message?: string;}>;
       syncNow: () => Promise<{success: boolean; message?: string;}>;
-
-     
+      onAuthRequired: (callback: (payload: { reason?: string } | any) => void) => () => void;
       getParticipant(sessionId: string): Promise<any>;
+
+      //bare title handling
+      closeApp: () => Promise<void>;
+      minimizeApp: () => Promise<void>;
+      maximizeApp: () => Promise<void>;
 
       // Debug functions
       getDebugLogs: () => Promise<LogEntry[]>;

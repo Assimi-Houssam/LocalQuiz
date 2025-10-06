@@ -102,7 +102,7 @@ export default function Navbar({
       </div>
 
       {/* Settings Dropdown */}
-      <div className="absolute right-4 top-4">
+      <div className="absolute right-4 mt-2">
         <div className="relative">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}

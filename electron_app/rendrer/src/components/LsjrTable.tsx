@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
-
+import { Edit, RefreshCw } from "lucide-react";
+import UpdateParticipant from "./EditLsgr";
 
 interface result {
   id: string;
@@ -44,16 +44,22 @@ interface table {
   otherqcm: otherqcm[];
 }
 
+
+interface editParticipant {
+  id : string;
+  name: string;
+  company: string;
+  cin: string;
+  motif: string;
+}
+
 interface Props {
   sessionName: string;
   data: table[];
 }
 
-
-
 export default function LsjrTable({ sessionId }: { sessionId: string }) {
-  const [data, setData] = useState<Props>(
-  );
+  const [data, setData] = useState<Props>();
   const [showLSGDetails, setShowLSGDetails] = useState(false);
   const [showOtherQCMDetails, setShowOtherQCMDetails] = useState(false);
   const [selectedRow, setSelectedRow] = useState<string | null>(null);
@@ -82,6 +88,29 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
     "qcm10",
   ] as const;
 
+  const [editMode, setEditMode] = useState(false);
+
+
+  const editdata = (rowid: string): editParticipant => {
+    const participant = data?.data.find((item) => item.id === rowid);
+    if (participant) {
+      return {
+        id: participant.id,
+        name: participant.name,
+        company: participant.company,
+        cin: participant.cin,
+        motif: participant.motif,
+      };
+    }
+    return {
+      id: "",
+      name: "",
+      company: "",
+      cin: "",
+      motif: "",
+    };
+  };
+
   const getCellStyle = (value: boolean) => {
     return value ? "bg-green-500 text-white" : "bg-red-500 text-white";
   };
@@ -100,6 +129,14 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
       console.error("Error fetching LSGR data:", error);
     }
   };
+  const handleSubmitEdit = (updatedParticipant: editParticipant) => {
+    if (!data) return;
+    console.log("Updated participant data:", updatedParticipant , data);
+    const updatedData = data.data.map((participant) =>
+      participant.id === updatedParticipant.id ? { ...participant, ...updatedParticipant } : participant
+    );
+    setData({ ...data, data: updatedData });
+  };
 
   useEffect(() => {
     // call immediately, then poll every 10 seconds
@@ -110,12 +147,15 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
     return () => clearInterval(interval);
   }, [sessionId]);
 
-    const percentage = (qcm: otherqcm) => {
+  const percentage = (qcm: otherqcm) => {
     if (!qcm) return 0;
-    const correct = otherqcmColumns.reduce((acc, col) => acc + (qcm[col] ? 1 : 0), 0);
+    const correct = otherqcmColumns.reduce(
+      (acc, col) => acc + (qcm[col] ? 1 : 0),
+      0
+    );
     console.log("Correct answers:", correct);
     return (correct / 10) * 100;
-  }
+  };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -165,6 +205,9 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
               <th className="border border-orange-300 px-6 py-4 text-center font-bold min-w-[120px]">
                 Autres QCM
               </th>
+              <th className=" border border-orange-300 px-6 py-4 text-center font-bold min-w-[120px]">
+                Action
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -184,7 +227,7 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
                     {row.company}
                   </td>
                   <td className="border border-gray-300 px-3 py-2 text-gray-700">
-                    {row.cin}
+                    {row.cin.toUpperCase()}
                   </td>
                   <td className="border border-gray-300 px-3 py-2 text-gray-700">
                     <span className="px-2 py-1 rounded-full text-xs bg-orange-100 text-orange-800 font-medium">
@@ -221,13 +264,24 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
                       {`${percentage(row.otherqcm[0])}%`}
                     </div>
                   </td>
+                  <td className="py-3 px-2 sm:px-4 text-gray-700 text-center">
+                    <button
+                      onClick={() => {
+                        setEditMode(true);
+                        setSelectedRow(row.id);
+                      }}
+                      className="px-3 py-1  bg-orange-500 text-white text-xs rounded-lg hover:bg-orange-600 transition-colors"
+                    >
+                      <Edit className="w-3 h-3 sm:w-4 sm:h-4" />
+                    </button>
+                  </td>
                 </tr>
               ))}
           </tbody>
         </table>
       </div>
 
-      {showLSGDetails && selectedRow && data  && (
+      {showLSGDetails && selectedRow && data && (
         <div
           className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
           onClick={() => {
@@ -355,6 +409,19 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
             </div>
           </div>
         </div>
+      )}
+
+      
+      {/* Edit Mode */}
+      {editMode && selectedRow && (
+        <UpdateParticipant
+          cancel={() => {
+            setEditMode(false);
+            setSelectedRow("");
+          }}
+          onSubmit={handleSubmitEdit}
+          participant={editdata(selectedRow)}
+        />
       )}
 
       {data && data.data && data.data.length === 0 && (
