@@ -39,11 +39,9 @@ function Quiz() {
     if (currentRuleIndex < QUESTIONS_PER_RULE.length - 1) {
       setCurrentRuleIndex((prev) => {
         const next = prev + 1;
-        console.log("Moving to next rule", next);
         return next;
       });
     } else {
-      console.log("All rules completed!");
     }
   };
 
@@ -52,7 +50,6 @@ function Quiz() {
     if (currentRuleIndex > 0) {
       setCurrentRuleIndex((prev) => {
         const next = prev - 1;
-        console.log("Moving to previous rule", next);
         return next;
       });
     } else {

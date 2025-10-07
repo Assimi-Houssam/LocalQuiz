@@ -117,12 +117,10 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
 
   // move fetch out so the header button can call it
   const fetchLsjrData = async () => {
-    console.log("Fetching LSGR data for session:", sessionId);
     if (!sessionId) return;
     try {
       if (window.api && window.api.getParticipant) {
         const response = await window.api.getParticipant(sessionId);
-        console.log("Fetched LSGR data:", response);
         setData(response);
       }
     } catch (error) {
@@ -131,7 +129,6 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
   };
   const handleSubmitEdit = (updatedParticipant: editParticipant) => {
     if (!data) return;
-    console.log("Updated participant data:", updatedParticipant , data);
     const updatedData = data.data.map((participant) =>
       participant.id === updatedParticipant.id ? { ...participant, ...updatedParticipant } : participant
     );
@@ -153,7 +150,6 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
       (acc, col) => acc + (qcm[col] ? 1 : 0),
       0
     );
-    console.log("Correct answers:", correct);
     return (correct / 10) * 100;
   };
 

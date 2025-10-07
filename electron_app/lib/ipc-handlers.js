@@ -12,11 +12,9 @@ function setupIpcHandlers() {
   ipcMain.handle("create-session", async (ev, sessionName) => {
     const prisma = getPrisma();
     if (!prisma) {
-      debugLog("error", "❌ Database not available for create-session");
       throw new Error("Database not available");
     }
     try {
-      debugLog("info", "Creating session:", sessionName);
       const sessionId = Date.now().toString(36);
 
       const session = await prisma.session.create({
@@ -26,7 +24,6 @@ function setupIpcHandlers() {
         },
       });
 
-      debugLog("info", "✅ Session created:", session);
       return {
         sessionId: session.sessionId,
         id: session.id,
@@ -34,7 +31,6 @@ function setupIpcHandlers() {
         serverUrl: getServerUrl(),
       };
     } catch (error) {
-      debugLog("error", "❌ Error creating session:", error);
       throw error;
     }
   });
@@ -84,7 +80,6 @@ function setupIpcHandlers() {
         throw new Error("Session not found");
       }
       const serverurl = getServerUrl();
-      debugLog("info", "Session URL:", `${serverurl}/?sessionId=${sessionId}`);
       return {
         ok: true,
         sessionId: sessionId,
@@ -171,7 +166,6 @@ function setupIpcHandlers() {
       if (!prisma) {
         throw new Error("Database not available");
       }
-      console.log("Setting server URL to:", serverUrl);
       if (!serverUrl || typeof serverUrl !== "string" || !serverUrl.trim()) {
         throw new Error("Invalid server URL");
       }
@@ -204,7 +198,6 @@ function setupIpcHandlers() {
           message: "No user found. Please set up first.",
         };
       }
-      console.log("Attempting login to:", user.url);
       const response = await axios.post(
         `${user.url}/api/auth/local/`,
         {
@@ -216,7 +209,6 @@ function setupIpcHandlers() {
           timeout: 7000,
         }
       );
-      console.log("Login response:", response.data);
       if (response.data && response.data.token) {
         await prisma.user.update({
           where: { id: user.id },
@@ -298,7 +290,6 @@ function setupIpcHandlers() {
   ipcMain.handle("sync-now",  async (ev) => {
 
     const data = await performSync()
-    console.log("sync result", data)
     if ( data && data.success === false && data.authError) {
       // send an event to the renderer to logout and try login
       notifyAuthRequired({reason: data.message || "Authentication required"});
@@ -333,7 +324,6 @@ function setupIpcHandlers() {
 
 
 
-  debugLog("info", "✅ IPC handlers registered");
 }
 
 module.exports = {

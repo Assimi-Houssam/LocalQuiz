@@ -46,14 +46,11 @@ async function createWindow() {
   let loadUrl = null;
   if (devUrl) {
     loadUrl = devUrl;
-    debugLog("info", "Loading admin renderer from dev URL:", devUrl);
   } else if (fs.existsSync(path.join(ADMIN_DIST, "index.html"))) {
     loadUrl = `file://${path.join(ADMIN_DIST, "index.html")}`;
-    debugLog("info", "Loading admin renderer from packaged file://", loadUrl);
   } else if (getServerUrl()) {
     // fallback: load serverUrl (may serve quiz or a small admin page)
     loadUrl = getServerUrl();
-    debugLog("info", "Loading admin using serverUrl fallback:", loadUrl);
   } else {
     loadUrl = "about:blank";
   }
@@ -114,7 +111,6 @@ async function createWindow() {
 
   // Send debug logs to renderer when ready
   win.webContents.once("did-finish-load", () => {
-    debugLog("info", "🖥️ Renderer loaded, sending initial debug logs");
     win.webContents.send("initial-debug-logs", getDebugLogs());
   });
 

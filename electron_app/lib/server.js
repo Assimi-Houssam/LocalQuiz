@@ -4,7 +4,6 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { app } = require("electron");
-const { debugLog } = require("./debug");
 const { getLocalIPv4, findAvailablePort } = require("./network");
 const { getPrisma } = require("./database");
 
@@ -29,9 +28,7 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
   // Find an available port if the default one is in use
   try {
     HTTP_PORT = await findAvailablePort(HTTP_PORT);
-    debugLog("info", `🌐 Using port: ${HTTP_PORT}`);
   } catch (error) {
-    debugLog("error", "❌ Could not find available port:", error.message);
     throw error;
   }
 
@@ -40,52 +37,32 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
   appServer.use(express.json({ limit: "10mb" }));
   appServer.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
-  debugLog("info", "=== HTTP Server Setup ===");
-  debugLog("info", "QUIZ_DIST:", QUIZ_DIST);
-  debugLog("info", "QUIZ_DIST exists:", fs.existsSync(QUIZ_DIST));
-
   // Additional debugging for packaged apps
   if (app.isPackaged) {
-    debugLog("info", "📁 Process execPath:", process.execPath);
-    debugLog(
-      "info",
-      "📁 Process execPath dirname:",
-      path.dirname(process.execPath)
-    );
+    
     const quizDir = path.join(path.dirname(process.execPath), "quiz");
-    debugLog("info", "📁 Quiz directory path:", quizDir);
-    debugLog("info", "📁 Quiz directory exists:", fs.existsSync(quizDir));
+
 
     if (fs.existsSync(quizDir)) {
       const quizContents = fs.readdirSync(quizDir);
-      debugLog("info", "📋 Quiz directory contents:", quizContents);
 
       if (quizContents.includes("dist")) {
         const quizDistContents = fs.readdirSync(path.join(quizDir, "dist"));
-        debugLog("info", "📋 Quiz/dist contents:", quizDistContents);
       }
     }
   }
 
   if (fs.existsSync(QUIZ_DIST)) {
     appServer.use("/", express.static(QUIZ_DIST));
-    debugLog("info", "✅ Serving quiz static from", QUIZ_DIST);
 
     // Test if index.html exists
     const indexPath = path.join(QUIZ_DIST, "index.html");
-    debugLog("info", "📄 index.html exists:", fs.existsSync(indexPath));
 
     if (fs.existsSync(indexPath)) {
       const indexStats = fs.statSync(indexPath);
-      debugLog("info", "📄 index.html size:", indexStats.size, "bytes");
     }
   } else {
-    debugLog(
-      "error",
-      "❌ Quiz dist not found at",
-      QUIZ_DIST,
-      " — build quiz and copy it to that folder for phones to load it."
-    );
+  
     // provide a small helpful fallback at root so BrowserWindow is not blank
     appServer.get("/", (req, res) => {
       res.send(`
@@ -102,7 +79,6 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
 
   appServer.post("/submit-result", async (req, res) => {
     try {
-      console.log("Received submission for session", req.body);
 
       const prisma = getPrisma();
       if (!prisma) {
@@ -110,7 +86,6 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
           .status(500)
           .json({ ok: false, error: "Database not initialized" });
       }
-      debugLog("info", "submit-result body:", req.body);
       const session = await prisma.session.findUnique({
         where: { sessionId: req.body.sessionId },
       });
@@ -182,11 +157,9 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
         data: { synced : false },
       });
     }
-      debugLog("info", "Result saved for participant:", participant.id);
       return res.json({ ok: true });
     } catch (err) {
       console.error("submit-result error:", err);
-      debugLog("error", "submit-result error:", err);
       return res.status(500).json({ ok: false, error: String(err) });
     }
   });
@@ -225,7 +198,6 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
         },
       }
     });
-    console.log(participant)
     if (!participant){return res.status(204).json({})}
     return res.status(200).json({lsgr : participant.results , otherqcm : participant.otherqcm})
   });
@@ -254,19 +226,10 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
       const ip = useLocalhost ? "127.0.0.1" : getLocalIPv4();
       serverUrl = `http://${ip}:${HTTP_PORT}`;
 
-      // Additional server info logging
-      debugLog("info", "🌐 Server details:");
-      debugLog("info", "  - Host:", HOST);
-      debugLog("info", "  - Port:", HTTP_PORT);
-      debugLog("info", "  - IP:", ip);
-      debugLog("info", "  - Use localhost:", useLocalhost);
-      debugLog("info", "  - Server URL:", serverUrl);
-
       resolve({ serverUrl, httpPort: HTTP_PORT });
     });
 
     httpServer.on("error", (err) => {
-      debugLog("error", "❌ HTTP server error:", err);
       reject(err);
     });
   });

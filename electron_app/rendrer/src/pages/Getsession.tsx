@@ -10,7 +10,6 @@ export default function Getsession() {
 
 
   const handleSessionClick = (sessionId: string) => {
-    console.log("Selected session ID:", sessionId);
     setSelectedSessionId(sessionId);
   };
   

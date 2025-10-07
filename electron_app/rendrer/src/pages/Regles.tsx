@@ -58,7 +58,6 @@ export default function Regles({
   }
 
   const currentQuestion = choices[currentQuestionIndex];
-  console.log("Rendering question", currentQuestionIndex, currentQuestion);
 
   return (
     <div className="p-4 h-full max-h-screen overflow-y-auto">

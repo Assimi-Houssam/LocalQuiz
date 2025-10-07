@@ -18,7 +18,6 @@ const CreateSession: React.FC = () => {
     // TODO: Send data to electron service
     if (window.api && typeof window.api.createSession === "function") {
       window.api.createSession(sessionName).then((response) => {
-        console.log("response", response);
         setShowQRCode(true);
         setSessionData({
           sessionName,

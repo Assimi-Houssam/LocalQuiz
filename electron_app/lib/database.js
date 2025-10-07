@@ -1,7 +1,6 @@
 const { app } = require("electron");
 const path = require("path");
 const fs = require("fs");
-const { debugLog } = require("./debug");
 
 // Database configuration
 let prisma = null;
@@ -19,18 +18,13 @@ function configureDatabaseEnvironment() {
   const dbPath = getDatabasePath();
   process.env.DATABASE_URL = `file:${dbPath}`;
 
-  debugLog("info", "=== DATABASE CONFIGURATION ===");
-  debugLog("info", "Database path set to:", dbPath);
-  debugLog("info", "Is packaged:", app.isPackaged);
-  debugLog("info", "User data path:", app.getPath("userData"));
 
   // Ensure the database directory exists
   const dbDir = path.dirname(dbPath);
   if (!fs.existsSync(dbDir)) {
-    debugLog("info", "Creating database directory:", dbDir);
     fs.mkdirSync(dbDir, { recursive: true });
   } else {
-    debugLog("info", "Database directory exists:", dbDir);
+    // handle error
   }
 
   return dbPath;
@@ -38,7 +32,6 @@ function configureDatabaseEnvironment() {
 
 // Function to ensure database schema exists using Prisma push
 async function ensureDatabaseSchema(prismaClient) {
-  debugLog("info", "🔍 Ensuring database schema exists...");
 
   try {
     // Try a simple query first to see if schema exists
@@ -46,7 +39,6 @@ async function ensureDatabaseSchema(prismaClient) {
       await prismaClient.$queryRaw`SELECT name FROM sqlite_master WHERE type='table' AND name='Session';`;
 
     if (result.length === 0) {
-      debugLog("info", "📋 No tables found, need to create schema...");
 
       // For packaged app, copy the dev.db with schema from our build
       const dbPath = getDatabasePath();
@@ -55,31 +47,23 @@ async function ensureDatabaseSchema(prismaClient) {
         : path.join(__dirname, "..", "prisma", "dev.db");
 
       if (fs.existsSync(sourceDbPath) && sourceDbPath !== dbPath) {
-        debugLog("info", "📋 Copying database schema from:", sourceDbPath);
 
         // Close current connection before copying
         await prismaClient.$disconnect();
 
         // Copy the schema database
         fs.copyFileSync(sourceDbPath, dbPath);
-        debugLog("info", "✅ Database schema copied successfully");
 
         // Reconnect to the new database
         await prismaClient.$connect();
         return true;
       }
 
-      debugLog(
-        "warn",
-        "⚠️ No source database found, schema will be created by Prisma migration"
-      );
       return false;
     }
 
-    debugLog("info", "✅ Database schema already exists");
     return true;
   } catch (error) {
-    debugLog("error", "❌ Schema check failed:", error.message);
     return false;
   }
 }
@@ -87,13 +71,6 @@ async function ensureDatabaseSchema(prismaClient) {
 function configurePrismaForPackagedApp() {
   if (!app.isPackaged) return;
 
-  debugLog("info", "🔄 Configuring Prisma for packaged app...");
-  debugLog("info", "📦 Is packaged:", app.isPackaged);
-  debugLog("info", "💻 Platform:", process.platform);
-  debugLog("info", "🏗️ Architecture:", process.arch);
-  debugLog("info", "📁 Process execPath:", process.execPath);
-  debugLog("info", "📁 Process resourcesPath:", process.resourcesPath);
-  debugLog("info", "📁 App path:", app.getAppPath());
 
   // Multiple potential paths to try
   const schemaPaths = [
@@ -135,25 +112,21 @@ function configurePrismaForPackagedApp() {
 
   // Find schema file
   for (const testPath of schemaPaths) {
-    debugLog("info", "🔍 Testing schema path:", testPath);
     if (fs.existsSync(testPath)) {
       schemaPath = testPath;
-      debugLog("info", "✅ Found schema at:", schemaPath);
       break;
     } else {
-      debugLog("warn", "❌ Schema not found at:", testPath);
+      // handle error
     }
   }
 
   // Find binary path
   for (const testPath of binaryPaths) {
-    debugLog("info", "🔍 Testing binary path:", testPath);
     if (fs.existsSync(testPath)) {
       binaryPath = testPath;
-      debugLog("info", "✅ Found binaries at:", binaryPath);
       break;
     } else {
-      debugLog("warn", "❌ Binaries not found at:", testPath);
+      // handle error
     }
   }
 
@@ -167,15 +140,10 @@ function configurePrismaForPackagedApp() {
 
   // Set Prisma schema path
   process.env.PRISMA_SCHEMA_PATH = schemaPath;
-  debugLog(
-    "info",
-    "🗂️ Set PRISMA_SCHEMA_PATH:",
-    process.env.PRISMA_SCHEMA_PATH
-  );
+
 
   // Find and set binary files
   const files = fs.readdirSync(binaryPath);
-  debugLog("info", "📋 Available engine files:", files);
 
   // For Windows, look for specific patterns
   const enginePatterns = {
@@ -203,9 +171,8 @@ function configurePrismaForPackagedApp() {
       }
 
       process.env[envVarName] = fullPath;
-      debugLog("info", `🔧 Set ${envVarName}:`, fullPath);
     } else {
-      debugLog("warn", `⚠️ Engine file not found for pattern:`, pattern);
+      // handle error
     }
   }
 
@@ -213,14 +180,7 @@ function configurePrismaForPackagedApp() {
   const prismaEnvVars = Object.keys(process.env).filter((key) =>
     key.startsWith("PRISMA_")
   );
-  debugLog(
-    "info",
-    "🔧 All Prisma env vars:",
-    prismaEnvVars.reduce((acc, key) => {
-      acc[key] = process.env[key];
-      return acc;
-    }, {})
-  );
+
 }
 
 function setupPrismaModuleResolution() {
@@ -255,14 +215,12 @@ function setupPrismaModuleResolution() {
 
   for (const testPath of possiblePrismaPaths) {
     const clientPath = path.join(testPath, "client");
-    debugLog("info", "🔍 Testing .prisma path:", testPath);
     if (fs.existsSync(clientPath)) {
       generatedClientPath = clientPath;
       prismaBasePath = testPath;
-      debugLog("info", "✅ Found .prisma client at:", generatedClientPath);
       break;
     } else {
-      debugLog("warn", "❌ .prisma client not found at:", clientPath);
+      // handle error
     }
   }
 
@@ -292,20 +250,10 @@ function setupPrismaModuleResolution() {
               for (const entry of entryPoints) {
                 const entryPath = path.join(unpackedPrismaPath, entry);
                 if (fs.existsSync(entryPath)) {
-                  debugLog(
-                    "info",
-                    "🔄 Redirecting .prisma/client require to:",
-                    entryPath
-                  );
                   return entryPath;
                 }
               }
             } else {
-              debugLog(
-                "info",
-                "🔄 Redirecting .prisma/client require to:",
-                unpackedPrismaPath
-              );
               return unpackedPrismaPath;
             }
           }
@@ -330,26 +278,16 @@ function setupPrismaModuleResolution() {
               for (const entry of entryPoints) {
                 const entryPath = path.join(unpackedPrismaClientPath, entry);
                 if (fs.existsSync(entryPath)) {
-                  debugLog(
-                    "info",
-                    "🔄 Redirecting @prisma/client require to:",
-                    entryPath
-                  );
                   return entryPath;
                 }
               }
             } else {
-              debugLog(
-                "info",
-                "🔄 Redirecting @prisma/client require to:",
-                unpackedPrismaClientPath
-              );
               return unpackedPrismaClientPath;
             }
           }
         }
       } catch (error) {
-        debugLog("warn", "⚠️ Error in module resolution:", error.message);
+        // Ignore 
       }
 
       return originalResolveFilename.call(this, request, parent, isMain);
@@ -357,7 +295,6 @@ function setupPrismaModuleResolution() {
 
     // Also set the NODE_PATH to include the unpacked directory
     const unpackedNodeModules = path.dirname(prismaBasePath);
-    debugLog("info", "📂 Setting NODE_PATH to include:", unpackedNodeModules);
     if (process.env.NODE_PATH) {
       process.env.NODE_PATH = `${unpackedNodeModules}${path.delimiter}${process.env.NODE_PATH}`;
     } else {
@@ -365,10 +302,7 @@ function setupPrismaModuleResolution() {
     }
     require("module").Module._initPaths();
   } else {
-    debugLog(
-      "error",
-      "❌ Could not find .prisma directory in any expected location"
-    );
+
 
     // Try to copy from main app if available
     const mainAppPrismaPath = path.join(
@@ -377,7 +311,6 @@ function setupPrismaModuleResolution() {
       ".prisma"
     );
     if (fs.existsSync(mainAppPrismaPath)) {
-      debugLog("info", "📋 Found .prisma in main app, attempting copy...");
       const targetPath = possiblePrismaPaths[1]; // Use second option as fallback
       try {
         if (!fs.existsSync(path.dirname(targetPath))) {
@@ -389,17 +322,9 @@ function setupPrismaModuleResolution() {
         } else {
           execSync(`cp -r "${mainAppPrismaPath}" "${targetPath}"`);
         }
-        debugLog(
-          "info",
-          "✅ Successfully copied .prisma files to:",
-          targetPath
-        );
+        
       } catch (copyError) {
-        debugLog(
-          "error",
-          "❌ Failed to copy .prisma files:",
-          copyError.message
-        );
+       // handle error
       }
     }
   }
@@ -408,7 +333,6 @@ function setupPrismaModuleResolution() {
 // Now initialize Prisma with better error handling
 async function initializePrisma() {
   try {
-    debugLog("info", "🔄 Attempting to initialize Prisma...");
 
     // Configure database environment
     configureDatabaseEnvironment();
@@ -431,7 +355,6 @@ async function initializePrisma() {
       },
     });
 
-    debugLog("info", "🔌 Prisma client created, attempting to connect...");
 
     // Test the connection with timeout
     await Promise.race([
@@ -444,35 +367,22 @@ async function initializePrisma() {
       ),
     ]);
 
-    debugLog("info", "✅ Prisma client connected successfully");
 
     // Ensure database schema exists
     const schemaReady = await ensureDatabaseSchema(prisma);
     if (!schemaReady) {
-      debugLog(
-        "warn",
-        "⚠️ Could not ensure database schema, some features may not work"
-      );
+      // handle error
     }
 
     // Test the schema by trying to query
     try {
-      debugLog("info", "🧪 Testing database connection...");
       await prisma.session.findMany({ take: 1 });
-      debugLog("info", "✅ Database schema is ready and working");
     } catch (testError) {
-      debugLog("warn", "⚠️ Database test query failed:", testError.message);
       // Don't throw error here - let the app run without database if needed
     }
 
     return true;
   } catch (e) {
-    debugLog("error", "❌ Failed to initialize Prisma:", e.message);
-    debugLog("error", "📋 Error details:", {
-      message: e.message,
-      code: e.code,
-      stack: e.stack?.split("\n").slice(0, 5).join("\n"),
-    });
     prisma = null;
     return false;
   }

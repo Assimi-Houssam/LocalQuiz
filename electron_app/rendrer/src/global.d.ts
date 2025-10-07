@@ -61,8 +61,6 @@ declare global {
       getDebugLogs: () => Promise<LogEntry[]>;
       clearDebugLogs: () => Promise<boolean>;
       getSystemInfo: () => Promise<SystemInfo>;
-
-      // Event listeners
       onMainDebugLog: (callback: (logEntry: LogEntry) => void) => () => void;
       onInitialDebugLogs: (callback: (logs: LogEntry[]) => void) => () => void;
       onShowDebugPanel: (callback: () => void) => () => void;

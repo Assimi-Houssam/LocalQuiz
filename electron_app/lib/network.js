@@ -20,7 +20,6 @@ function getLocalIPv4() {
     }
   }
 
-  debugLog("info", "🌐 Available network interfaces:", validIPs);
 
   // Filter out virtual/WSL interfaces - prioritize real network adapters
   const realInterfaces = validIPs.filter((ip) => {
@@ -37,11 +36,7 @@ function getLocalIPv4() {
     );
   });
 
-  debugLog(
-    "info",
-    "🔍 Real network interfaces (excluding virtual):",
-    realInterfaces
-  );
+  
 
   // Prioritize Wi-Fi and Mobile Hotspot interfaces
   const wifiIP = realInterfaces.find((ip) => {
@@ -63,18 +58,12 @@ function getLocalIPv4() {
 
   // Priority order: Mobile Hotspot > Wi-Fi > Other real interfaces
   if (hotspotIP) {
-    debugLog(
-      "info",
-      `🔥 Selected Mobile Hotspot IP: ${hotspotIP.address} (${hotspotIP.interface})`
-    );
+    
     return hotspotIP.address;
   }
 
   if (wifiIP) {
-    debugLog(
-      "info",
-      `📶 Selected Wi-Fi IP: ${wifiIP.address} (${wifiIP.interface})`
-    );
+   
     return wifiIP.address;
   }
 
@@ -89,32 +78,21 @@ function getLocalIPv4() {
   });
 
   if (priorityIP) {
-    debugLog(
-      "info",
-      `✅ Selected LAN IP: ${priorityIP.address} (${priorityIP.interface})`
-    );
+    
     return priorityIP.address;
   }
 
   // Fallback to first real interface
   if (realInterfaces.length > 0) {
-    debugLog(
-      "info",
-      `⚠️ Using fallback real IP: ${realInterfaces[0].address} (${realInterfaces[0].interface})`
-    );
+   
     return realInterfaces[0].address;
   }
 
   // Last resort - use any non-internal IP
   if (validIPs.length > 0) {
-    debugLog(
-      "info",
-      `⚠️ Using any available IP: ${validIPs[0].address} (${validIPs[0].interface})`
-    );
     return validIPs[0].address;
   }
 
-  debugLog("warn", "⚠️ No network interfaces found, using localhost");
   return "127.0.0.1";
 }
 
@@ -132,13 +110,9 @@ async function findAvailablePort(startPort = 3000, maxPort = 3010) {
   };
 
   for (let port = startPort; port <= maxPort; port++) {
-    debugLog("info", `🔍 Checking port ${port}...`);
     if (await checkPort(port)) {
-      debugLog("info", `✅ Found available port: ${port}`);
       return port;
-    } else {
-      debugLog("warn", `⚠️ Port ${port} is in use`);
-    }
+    } 
   }
 
   throw new Error(

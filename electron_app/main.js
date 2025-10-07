@@ -31,49 +31,20 @@ app.setAboutPanelOptions({
 });
 
 app.whenReady().then(async () => {
-  debugLog("info", "=== 🚀 App Startup Debug Info ===");
-  debugLog("info", "📦 Is packaged:", app.isPackaged);
-  debugLog("info", "📁 App path:", app.getAppPath());
-  debugLog("info", "📁 __dirname:", __dirname);
-  debugLog("info", "📁 QUIZ_DIST:", QUIZ_DIST);
-  debugLog("info", "📁 ADMIN_DIST:", ADMIN_DIST);
-  debugLog("info", "✅ QUIZ_DIST exists:", require("fs").existsSync(QUIZ_DIST));
-  debugLog(
-    "info",
-    "✅ ADMIN_DIST exists:",
-    require("fs").existsSync(ADMIN_DIST)
-  );
-
   try {
     // Initialize Prisma first
-    debugLog("info", "🗄️ Initializing database...");
     const prismaReady = await initializePrisma();
 
     if (!prismaReady) {
-      debugLog(
-        "warn",
-        "⚠️ Database initialization failed, app will run without persistence"
-      );
+      throw new Error("Failed to initialize database");
     }
 
     // Setup IPC handlers
-    debugLog("info", "🔗 Setting up IPC handlers...");
     setupIpcHandlers();
-
-    debugLog("info", "🌐 Starting HTTP server...");
     const serverResult = await startHttpServer(HTTP_PORT, QUIZ_DIST);
-    debugLog("info", "✅ HTTP server started at:", serverResult.serverUrl);
-
-    debugLog("info", "🖥️ Creating main window...");
     await createWindow();
-    debugLog("info", "✅ Window created");
     startCron();
-    debugLog("info", "🕑 Cron job started");
-
-    debugLog("info", "=== ✅ App startup completed successfully ===");
   } catch (err) {
-    debugLog("error", "❌ Startup error:", err);
-
     // Show error dialog in packaged app
     if (app.isPackaged) {
       const { dialog } = require("electron");

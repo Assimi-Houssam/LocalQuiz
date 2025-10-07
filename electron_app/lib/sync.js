@@ -19,7 +19,6 @@ async function performSync() {
   let user;
   try {
     user = await prisma.user.findFirst();
-    console.log("Syncing data for user:", user);
     if (!user || !user.url || !user.token || !user.site) {
       return {
         success: false,
@@ -113,22 +112,10 @@ async function performSync() {
             data: { synced: true },
           });
           syncedCount++;
-          debugLog("info", `Session ${session.name} synced successfully`);
         } else {
           failedSessions.push(session.name);
-          debugLog(
-            "error",
-            `Session ${session.name} sync failed: ${
-              response.data.message || "Unknown error"
-            }`
-          );
         }
       } catch (syncError) {
-        debugLog(
-          "error",
-          `Failed to sync session ${session.name}:`,
-          syncError.message
-        );
         failedSessions.push(session.name);
 
         // STOP on auth errors - credentials invalid for all sessions
@@ -160,10 +147,6 @@ async function performSync() {
           syncError.code === "ETIMEDOUT" ||
           syncError.response?.status >= 500
         ) {
-          debugLog(
-            "error",
-            `Temporary error for session ${session.name}, continuing with others`
-          );
           continue;
         }
         // CONTINUE on validation errors (400) - session-specific issues
@@ -171,10 +154,6 @@ async function performSync() {
           syncError.response?.status >= 400 &&
           syncError.response?.status < 500
         ) {
-          debugLog(
-            "error",
-            `Validation error for session ${session.name}, continuing with others`
-          );
           continue;
         }
         // For unknown errors, continue but log
@@ -203,7 +182,6 @@ async function performSync() {
       };
     }
   } catch (error) {
-    debugLog("error", "Sync failed:", error.message);
     if (
       error.code === "ECONNREFUSED" ||
       error.code === "ENOTFOUND" ||

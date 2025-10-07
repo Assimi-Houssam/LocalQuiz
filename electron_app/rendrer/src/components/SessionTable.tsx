@@ -37,10 +37,8 @@ export default function SessionTable({ onSessionClick }: Props) {
       if (window.api && typeof window.api.getSessions === "function") {
         try {
           const sessions = await window.api.getSessions({});
-          console.log("Fetched sessions:", sessions);
           setSessions(sessions.sessions || []);
           setTotalPages(sessions.totalPages || 1);
-          console.log("Fetched sessions on mount:", sessions);
         } catch (error) {
           console.error("Error fetching sessions:", error);
         }
@@ -64,7 +62,6 @@ export default function SessionTable({ onSessionClick }: Props) {
           from: dateFrom || null,
           to: dateTo || null,
         });
-        console.log("Fetched  in filter:", sessions);
         setCurrentPage(1);
         setSessions(sessions.sessions || []);
         setTotalPages(sessions.totalPages || 1);
@@ -94,7 +91,6 @@ export default function SessionTable({ onSessionClick }: Props) {
           from: dateFrom || null,
           to: dateTo || null,
         });
-        console.log("Fetched sessions:", sessions);
         setSessions(sessions.sessions || []);
       } catch (error) {
         console.error("Error fetching sessions:", error);
