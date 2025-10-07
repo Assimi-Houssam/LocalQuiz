@@ -374,8 +374,8 @@ export const choices_ar = [
           text: "وثيقة بعنوان شهادة التدريب في الأماكن الضيقة",
           isCorrect: false,
         },
-        { id: "b", text: "وثيقة بعنوان تصريح عمل", isCorrect: true },
-        { id: "c", text: "كلاهما", isCorrect: false },
+        { id: "b", text: "وثيقة بعنوان تصريح عمل", isCorrect: false },
+        { id: "c", text: "كلاهما", isCorrect: true },
       ],
     },
     {
@@ -1129,7 +1129,7 @@ export const choices_ar = [
   ],
   [
     {
-      title: "إذا لم أكن مؤهلاً للقيام بمهمة ما، أقوم بها؟",
+      title: "إذا لم أكن مؤهلاً لأداء مهمة ما، هل يجب أن أقوم بها؟",
       questionNumber: 9,
       imageUrl: "",
       choice: [
