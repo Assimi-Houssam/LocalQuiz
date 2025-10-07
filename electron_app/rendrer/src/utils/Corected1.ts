@@ -1,3 +1,5 @@
+//insanity file feel lazy to think of a better way to do this
+
 import r1q1 from "/src/assets/r1q1.png";
 import r1q2 from "/src/assets/r1q2.png";
 import r1q3 from "/src/assets/r1q3.png";
@@ -120,7 +122,7 @@ export const choices = [
     },
     {
       title:
-        "هل من الضروري ارتداء خودة مزودت بهزام ذقنمثبت و معدل جيدا عند العمل على ارتفاع؟ ",
+        "هل من الضروري ارتداء خوذة مزودة بحزام ذقن مثبت ومضبوطة جيدًا عند العمل على ارتفاع؟",
       questionNumber: 2,
       imageUrl: r2q2,
       choice: [
@@ -130,14 +132,14 @@ export const choices = [
       ],
     },
     {
-      title: "عل يمكنني الوصول بحرية إلى الأسطه لأدء العمل؟",
+      title: "هل يمكنني الوصول بحرية إلى المكان لأداء العمل؟",
       questionNumber: 3,
       imageUrl: r2q3,
       choice: [
         { id: "a", text: "نعم، إذا انتبهت", isCorrect: false },
         {
           id: "b",
-          text: "لا،أحتاج إلى الحصول على تصريه و تنفيد تحليل الاخطار و المحين",
+          text: "لا، أحتاج إلى الحصول على تصريح وتنفيذ تحليل المخاطر المحدث",
           isCorrect: true,
         },
       ],
@@ -160,18 +162,18 @@ export const choices = [
       choice: [
         {
           id: "a",
-          text: "نعم،يجب أن أرتديها و أن يتم ربطها بنسبة 100% من الوقت في نقاط الربط المتعمدة ( أو إلى حبل الحياة)، و التي يحددها شخ مهترف و مختص",
+          text: "نعم، يجب أن أرتديها وأن تكون مربوطة 100% من الوقت بنقاط ربط معتمدة (أو إلى حبل الحياة)، والتي يحددها شخص مهني ومختص.",
           isCorrect: true,
         },
         {
           id: "b",
-          text: "نعم، ولكن يسمه بفكه لفترة قصيرة من الوقت إذا كان ذلك غير مريح",
+          text: "لا، لا يجوز فكها لفترات قصيرة لمجرد عدم الراحة",
           isCorrect: false,
         },
       ],
     },
     {
-      title: "عل يمكنني أن أقرر بنفسي مكان ربط الحبل الخاص بى؟",
+      title: "هل يمكنني أن أقرر بنفسي مكان ربط الحبل الخاص بي؟",
       questionNumber: 6,
       imageUrl: r2q6,
       choice: [
@@ -185,13 +187,13 @@ export const choices = [
     },
     {
       title:
-        "?عل يجب علي تسجيل تحليل الاخطار الخاص و المحين (HIRA LITE) قبل العمل على ارتفاع في منطقة محضوة؟",
+        "هل يجب عليّ تسجيل تحليل المخاطر الخاص والمُحدّث (HIRA LITE) قبل العمل على ارتفاع في منطقة محظورة؟",
       questionNumber: 7,
       imageUrl: r2q7,
       choice: [
         {
           id: "a",
-          text: "نعم يجب أن أقوم بتحليل الاخطار الخاص و المحين و التأكد من َنني أفهم جميع المخاطر و الضوابد المقبلة للعمل بأمان",
+          text: "نعم، يجب أن أقوم بتحليل المخاطر الخاص والمُحدّث والتأكد من أنني أفهم جميع المخاطر والإجراءات اللازمة للعمل بأمان",
           isCorrect: true,
         },
         { id: "b", text: "لا،هذا غير مطلوب", isCorrect: false },
@@ -209,7 +211,7 @@ export const choices = [
         },
         {
           id: "b",
-          text: "نعم، يمكنني استخدام السقالة، حتى إذا كان التاريخ ال يتطابق مع تاريخ اليوم",
+          text: "نعم، يمكنني استخدام السقالة حتى إذا لم يتطابق تاريخ الفحص مع تاريخ اليوم",
           isCorrect: false,
         },
       ],
@@ -219,17 +221,17 @@ export const choices = [
       questionNumber: 9,
       imageUrl: r2q9,
       choice: [
-        { id: "a", text: "نعم، بدوي أي مشكلة", isCorrect: false },
+        { id: "a", text: "نعم، بدون أي مشكلة", isCorrect: false },
         {
           id: "b",
-          text: "لا، هذا غير مسموحبه، لأنني لست مجهزا بمعدات العمل الخاصة",
+          text: "لا، هذا غير مسموح به لأنني لست مجهزًا بمعدات العمل اللازمة",
           isCorrect: true,
         },
       ],
     },
     {
       title:
-        "عل يجب أن يتم فك حزام الامان عند العمل في منصة الرفع الشخصي / الرفع الذاتي؟",
+        "هل يجب أن يتم فك حزام الأمان عند العمل في منصة الرفع الشخصي/الرفع الذاتي؟",
       questionNumber: 10,
       imageUrl: r2q10,
       choice: [
@@ -259,21 +261,21 @@ export const choices = [
         { id: "a", text: "نعم", isCorrect: false },
         {
           id: "b",
-          text: "لا، يجب أن يكون لدي دائما 3 نقاد اتصال علي الأقل",
+          text: "لا، يجب أن يكون لدي دائمًا 3 نقاط اتصال على الأقل",
           isCorrect: true,
         },
       ],
     },
     {
       title:
-        "عل يمكنني فصل الخاطف و الحبل بسرعة عند استخدام حبل أحادي لتغيير خد الأمان أو نقطة الإرساء؟",
+        "هل يمكنني فصل الخاطف والحبل بسرعة عند استخدام حبل أحادي لتغيير قيد الأمان أو نقطة الإرساء؟",
       questionNumber: 12,
       imageUrl: r2q12,
       choice: [
         { id: "a", text: "نعم", isCorrect: false },
         {
           id: "b",
-          text: "لا. أحتاج إلى حبل مزدوج ويجب أن أبقى متبتا دائما في نقطة تثبيت مناسبة",
+          text: "لا. أحتاج إلى حبل مزدوج ويجب أن أبقى مثبتًا دائمًا في نقطة تثبيت مناسبة",
           isCorrect: true,
         },
       ],
@@ -289,13 +291,13 @@ export const choices = [
       ],
     },
     {
-      title: "عل يمكنني استخدام سلم واحد للعمل على ارتفاع؟",
+      title: "هل يمكنني استخدام سلم واحد للعمل على ارتفاع؟",
       questionNumber: 14,
       imageUrl: r2q14,
       choice: [
         {
           id: "a",
-          text: "لا، ليس من المفترض أن يتم العمل من خلال سلم واحد بدلا من ذلك استخدم السلالم المحمولة أ غيرها من الوسائل التي توفر منصة أمنة،للعمل من خلالها",
+          text: "لا، لا ينبغي العمل باستخدام سلم واحد؛ بدلاً من ذلك استخدم السلالم المحمولة أو وسائل أخرى توفر منصة آمنة للعمل",
           isCorrect: true,
         },
         { id: "b", text: "نعم", isCorrect: false },
@@ -305,7 +307,7 @@ export const choices = [
   // regle 3
   [
     {
-      title: "هل يتم احترام القاعدة الذ هبية لإنقاذ الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 1,
       imageUrl: r3q1,
       choice: [
@@ -314,20 +316,20 @@ export const choices = [
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذ هبية لإنقاذ الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 2,
       imageUrl: r3q2,
       choice: [
-        { id: "a", text: "لا،لا يتم احترام الإجرأت", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام الإجراءات", isCorrect: true },
         {
           id: "b",
-          text: "LOTOTO  نعم، يتم اتباع جميع خطوات إجراء ",
+          text: "نعم، يتم اتباع جميع خطوات الإجراء",
           isCorrect: false,
         },
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذ هبية لإنقاذ الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 3,
       imageUrl: r3q3,
       choice: [
@@ -340,11 +342,11 @@ export const choices = [
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذ هبية لإنقاذ الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 4,
       imageUrl: r3q4,
       choice: [
-        { id: "a", text: "لا،لا يتم احترام القاعدة", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: true },
         { id: "b", text: "نعم يتم احترام القاعدة", isCorrect: false },
       ],
     },
@@ -353,7 +355,7 @@ export const choices = [
   // regle 4
   [
     {
-      title: "هل تمثل عذه الحالات خطرا على الأماكن الضيقة؟",
+      title: "هل تمثل هذه الحالات خطراً على الأماكن الضيقة؟",
       questionNumber: 1,
       imageUrl: r4q1,
       choice: [
@@ -369,15 +371,15 @@ export const choices = [
       choice: [
         {
           id: "a",
-          text: "وتيقة بعنوان شهادة التدريب في لأماكن الضيقة",
+          text: "وثيقة بعنوان شهادة التدريب في الأماكن الضيقة",
           isCorrect: false,
         },
-        { id: "b", text: "وتيقة بعنوان تصريح عمل", isCorrect: true },
-        { id: "c", text: "كلاهما", isCorrect: false },
+        { id: "b", text: "وثيقة بعنوان تصريح عمل", isCorrect: false },
+        { id: "c", text: "كلاهما", isCorrect: true },
       ],
     },
     {
-      title: "عل يمكنك دخول المساحة الضيقة؟",
+      title: "هل يمكنك دخول المساحة الضيقة؟",
       questionNumber: 3,
       imageUrl: r4q3,
       choice: [
@@ -412,13 +414,13 @@ export const choices = [
       ],
     },
     {
-      title: "هل يمكنك البدء أو الاسمرار في العمل؟",
+      title: "هل يمكنك البدء أو الاستمرار في العمل؟",
       questionNumber: 5,
       imageUrl: r4q5,
       choice: [
         {
           id: "a",
-          text: "يجب علي الشخص الذي يصدر التصفير إعادة ضبط الكاشف الخاص به، فمن المحتمل أن يكون إندارا كاذبا",
+          text: "يجب على الشخص الذي صدر منه التصفير إعادة ضبط كاشفه؛ فقد يكون إنذارًا خاطئًا",
           isCorrect: false,
         },
         {
@@ -451,7 +453,7 @@ export const choices = [
         },
         {
           id: "c",
-          text: "يجب ألا يخل المكان الضيق،الذي قد يكون ملوثا،ولكن يجب تنبيه خدمات لإنقاذ على الفور،يمكن فقط لأشخاص الذين لديهم أجهزة تنفسية مستقلة",
+          text: "يجب ألا يدخل المكان الضيق،الذي قد يكون ملوثا،ولكن يجب تنبيه خدمات لإنقاذ على الفور،يمكن فقط لأشخاص الذين لديهم أجهزة تنفسية مستقلة",
           isCorrect: true,
         },
       ],
@@ -460,7 +462,7 @@ export const choices = [
   // regle 5
   [
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 1,
       imageUrl: r5q1,
       choice: [
@@ -469,7 +471,7 @@ export const choices = [
       ],
     },
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 2,
       imageUrl: r5q2,
       choice: [
@@ -478,7 +480,7 @@ export const choices = [
       ],
     },
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 3,
       imageUrl: r5q3,
       choice: [
@@ -487,7 +489,7 @@ export const choices = [
       ],
     },
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 4,
       imageUrl: r5q4,
       choice: [
@@ -496,7 +498,7 @@ export const choices = [
       ],
     },
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 5,
       imageUrl: r5q5,
       choice: [
@@ -505,7 +507,7 @@ export const choices = [
       ],
     },
     {
-      title: "عل يتم لحترام القاعدة الدهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 6,
       imageUrl: r5q6,
       choice: [
@@ -532,24 +534,24 @@ export const choices = [
     },
 
     {
-      title: "عل يمكنني اللقتراب من الحمولة التي وضعت للتو على الأرض؟",
+      title: "هل يمكنني الاقتراب من الحمولة التي وُضِعت للتو على الأرض؟",
       questionNumber: 8,
       imageUrl: r5q8,
       choice: [
         {
           id: "a",
-          text: "نعم الحمولة موجودة بالفعل على الأرض، وبالتالي فإن مخرود الأمان (المسافة) هو صفر",
+          text: "نعم، الحمولة موجودة بالفعل على الأرض، وبالتالي فإن منطقة الأمان (المسافة) هي صفر",
           isCorrect: false,
         },
         {
           id: "b",
-          text: "لا،لا تزال الرافعات تحت اكصد، ويمكن أن تكسر أو لا يزال الحمل يتحرك بصكل غير متوقع",
+          text: "لا، لا تزال الرافعات تحت الحمل، وقد تتعرض لكسر أو قد يتحرك الحمل بشكل غير متوقع",
           isCorrect: true,
         },
       ],
     },
     {
-      title: "عل أحتاج إلى التدريب و الترخيص للقيام بأنشطة التلاعب؟",
+      title: "هل أحتاج إلى التدريب والترخيص للقيام بأنشطة المناولة؟",
       questionNumber: 9,
       imageUrl: r5q9,
       choice: [
@@ -569,49 +571,49 @@ export const choices = [
   //regle 6
   [
     {
-      title: "هل يتم احترام القاعدة الذهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 1,
       imageUrl: r6q1,
       choice: [
-        { id: "a", text: "لا،لايتم احترام القاعدة", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: true },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: false },
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 2,
       imageUrl: r6q2,
       choice: [
-        { id: "a", text: "لا،لايتم احترام القاعدة", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: true },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: false },
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 3,
       imageUrl: r6q3,
       choice: [
-        { id: "a", text: "لا،لايتم احترام القاعدة", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: true },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: false },
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 4,
       imageUrl: r6q4,
       choice: [
-        { id: "a", text: "لا،لايتم احترام القاعدة", isCorrect: true },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: true },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: false },
       ],
     },
     {
-      title: "هل يتم احترام القاعدة الذهبية لإنقاد الحياة؟",
+      title: "هل يتم احترام القاعدة الذهبية لإنقاذ الحياة؟",
       questionNumber: 5,
       imageUrl: r6q5,
       choice: [
         {
           id: "a",
-          text: "لا،لايتم احترام القاعدة،وليس هناك رؤية كافية",
+          text: "لا، لا يتم احترام القاعدة، ولا توجد رؤية كافية",
           isCorrect: true,
         },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: false },
@@ -622,7 +624,7 @@ export const choices = [
       questionNumber: 6,
       imageUrl: r6q6,
       choice: [
-        { id: "a", text: "لا،لايتم احترام القاعدة", isCorrect: false },
+        { id: "a", text: "لا، لا يتم احترام القاعدة", isCorrect: false },
         { id: "b", text: "نعم، يتم احترام القاعدة", isCorrect: true },
       ],
     },
@@ -657,51 +659,53 @@ export const choices = [
       ],
     },
     {
-      title: "هل، يتم احترام القاعدة",
+      title: "هل يتم احترام القاعدة؟",
       questionNumber: 3,
       imageUrl: r7q3,
       choice: [
-        { id: "a", text: "لا", isCorrect: false },
-        { id: "b", text: "نعم", isCorrect: true },
+        { id: "a", text: "لا", isCorrect: true },
+        { id: "b", text: "نعم", isCorrect: false },
       ],
     },
     {
-      title: "هل، يتم احترام القاعدة",
+      title: "هل يتم احترام القاعدة؟",
       questionNumber: 4,
       imageUrl: r7q4,
       choice: [
-        { id: "a", text: "لا", isCorrect: false },
-        { id: "b", text: "نعم", isCorrect: true },
+        { id: "a", text: "لا", isCorrect: true },
+        { id: "b", text: "نعم", isCorrect: false },
       ],
     },
     {
-      title: "هل، يتم احترام القاعدة",
+      title: "هل يتم احترام القاعدة؟",
       questionNumber: 5,
       imageUrl: r7q5,
       choice: [
-        { id: "a", text: "لا", isCorrect: true },
-        { id: "b", text: "نعم", isCorrect: false },
-      ],
-    },
-    {
-      title: "هل، يتم احترام القاعدة",
-      questionNumber: 6,
-      imageUrl: r7q6,
-      choice: [
         { id: "a", text: "لا", isCorrect: false },
         { id: "b", text: "نعم", isCorrect: true },
       ],
     },
     {
-      title: "هل، يتم احترام القاعدة",
-      questionNumber: 7,
-      imageUrl: r7q7,
+      title: "هل يتم احترام القاعدة؟",
+      questionNumber: 6,
+      imageUrl: r7q6,
       choice: [
         { id: "a", text: "لا", isCorrect: true },
         { id: "b", text: "نعم", isCorrect: false },
       ],
     },
+    {
+      title: "هل يتم احترام القاعدة؟",
+      questionNumber: 7,
+      imageUrl: r7q7,
+      choice: [
+        { id: "a", text: "لا", isCorrect: false },
+        { id: "b", text: "نعم", isCorrect: true },
+      ],
+    },
   ],
+
+  // regle 8
 
   [
     {
@@ -798,7 +802,7 @@ export const choices = [
       choice: [
         {
           id: "a",
-          text: "محلل الزميل يصدر صوتا، لذا يجب عليه إعادة ضبط كاشفه، ربما إنذار خاطئ",
+          text: "محلل الزميل يصدر صوتًا؛ قد يكون إنذارًا خاطئًا، لذا قد يعيد ضبط كاشفه",
           isCorrect: false,
         },
         {
@@ -819,6 +823,8 @@ export const choices = [
       ],
     },
   ],
+
+// regle 9
   [
     {
       title:
@@ -838,17 +844,17 @@ export const choices = [
         },
         {
           id: "c",
-          text: ". وقمت بوضع القفل على قاطع الدائرة الكهربائية أو صندوق القفل (العزل)LOTOTO نعم، إذا تم تطبييق",
+          text: "نعم، إذا قمت بوضع القفل على قاطع الدائرة الكهربائية أو صندوق القفل (العزل) وفقًا لإجراءات LOTOTO",
           isCorrect: false,
         },
         {
           id: "d",
-          text: ".HIRA Lite محدد بمشاركة خبراء محليين وتم الالتزام بجميع عناصر التحكم الموضحة في HIRA Lite نعم، إذا تم إجراء اختبار",
+          text: "تم تحديد HIRA Lite بمشاركة خبراء محليين، وتم الالتزام بجميع عناصر الضبط الموضحة في HIRA Lite. نعم — إذا تم إجراء اختبار.",
           isCorrect: false,
         },
         {
           id: "f",
-          text: "فقط، إذا كانت العبارتان الأخيرتان السابقتان صحيحتين",
+          text: "نعم، فقط إذا كانت الشروط السابقة صحيحة",
           isCorrect: true,
         },
       ],
@@ -892,6 +898,8 @@ export const choices = [
       ],
     },
   ],
+
+  // regle 10
   [
     {
       title: "إذا كنت سأقوم بنشاط",
@@ -1008,4 +1016,140 @@ export const choices = [
       ],
     },
   ],
+
+  // otherqcnm questions
+  [
+    {
+      title: "هل تلقيتَ توعية حول الـ LSGR ؟",
+      questionNumber: 1,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: false },
+        { id: "b", text: "نعم", isCorrect: true },
+      ],
+    },
+  ],
+
+  [
+    {
+      title: "ما هي معدات الوقاية الفردية (EPI) الإلزامية لدخول الموقع؟",
+      questionNumber: 2,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "خوذة", isCorrect: true },
+        { id: "b", text: "أحذية", isCorrect: true },
+        { id: "c", text: "زي عمل", isCorrect: true },
+        { id: "d", text: "نظارات عمل", isCorrect: true },
+        { id: "e", text: "قفازات", isCorrect: true },
+        { id: "f", text: "كمامة ضد الغبار", isCorrect: false },
+        { id: "g", text: "ملابس ألمنيومية", isCorrect: false },
+        { id: "h", text: "واقي الوجه", isCorrect: false },
+        { id: "k", text: "واقي السمع", isCorrect: true },
+        { id: "l", text: "واقي الغاز", isCorrect: false },
+      ],
+    },
+  ],
+  [
+    {
+      title: "هل يمكنني استعمال معدات الوقاية إذا كانت غير مطابقة للمعايير؟",
+      questionNumber: 3,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: true },
+        { id: "b", text: "نعم", isCorrect: false },
+      ],
+    },
+  ],
+  [
+    {
+      title: "ما هو رقم الطوارئ في حالة وقوع حادث؟",
+      questionNumber: 4,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "300", isCorrect: false },
+        { id: "b", text: "400", isCorrect: false },
+        { id: "c", text: "200", isCorrect: true },
+        { id: "d", text: "07 03 12 71 00", isCorrect: false },
+        { id: "e", text: "07 03 12 71 93", isCorrect: true },
+      ],
+    },
+  ],
+  [
+    {
+      title: "إشارة صفارة الإخلاء في حالة الطوارئ هي؟",
+      questionNumber: 5,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "بوق متواصل", isCorrect: false },
+        { id: "b", text: "بوق مزدوج متقطع", isCorrect: false },
+        { id: "c", text: "بوق متقطع", isCorrect: true },
+      ],
+    },
+  ],
+  [
+    {
+      title: "أين توجد نقاط التجمع داخل موقع SONASID؟",
+      questionNumber: 6,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "قرب المخزن", isCorrect: false },
+        { id: "b", text: "قرب إدارة موقع الجرف", isCorrect: true },
+        {
+          id: "c",
+          text: "قرب غرفة تبديل ملابس مصنع الفولاذ للدرَفلة",
+          isCorrect: true,
+        },
+        { id: "d", text: "بجانب إدارة الكسّارة", isCorrect: false },
+        { id: "e", text: "عند نقطة الحراسة", isCorrect: true },
+      ],
+    },
+  ],
+  [
+    {
+      title: "قبل البدء بأي مهمة، يجب أن أقوم بتحليل المخاطر (HIRA).",
+      questionNumber: 7,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "خطأ", isCorrect: false },
+        { id: "b", text: "صحيح", isCorrect: true },
+      ],
+    },
+  ],
+  [
+    {
+      title:
+        "إذا واجهتُ وضعاً يُشكل خطراً جسيماً ومباشراً على صحتي، لديّ الحق والواجب في الانسحاب.",
+      questionNumber: 8,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: false },
+        { id: "b", text: "نعم", isCorrect: true },
+      ],
+    },
+  ],
+  [
+    {
+      title: "إذا لم أكن مؤهلاً لأداء مهمة ما، هل يجب أن أقوم بها؟",
+      questionNumber: 9,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: true },
+        { id: "b", text: "نعم", isCorrect: false },
+      ],
+    },
+  ],
+  [
+    {
+      title:
+        "إذا طلب مني المسؤول أو أي شخص آخر تنفيذ مهمة غير مذكورة في خطة الوقاية: هل أنفذها؟",
+      questionNumber: 10,
+      imageUrl: "",
+      choice: [
+        { id: "a", text: "لا", isCorrect: true },
+        { id: "b", text: "نعم", isCorrect: false },
+      ],
+    },
+  ],
 ];
+
+// ************************************************************************************

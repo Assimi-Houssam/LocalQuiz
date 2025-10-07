@@ -16,7 +16,7 @@ export interface define {
 }
 
 function Quiz() {
-  const QUESTIONS_PER_RULE = [4, 14, 4,6,9,6,7,8,4,6];
+    const QUESTIONS_PER_RULE = [4, 14, 4, 6, 9, 6, 7, 8, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
   // initialize with `null` (unanswered). each sub-array can have different length.
   const [rules, _setRules] = useState<Answer[][]>(() =>
     QUESTIONS_PER_RULE.map((count) => Array(count).fill(false))
@@ -79,7 +79,7 @@ function Quiz() {
         />
       ) : (
         <div className="p-4 flex justify-center items-center min-h-screen">
-          the next qcm
+          <h2 className="text-2xl font-bold">Quiz Completed!</h2>
         </div>
       )}
     </>

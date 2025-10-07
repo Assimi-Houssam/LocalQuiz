@@ -46,9 +46,6 @@ async function performSync() {
 
     for (const session of sessions) {
       const sessionPayload = {
-        userId: user.userId,
-        sessionId: session.sessionId,
-        sessionName: session.name,
         data: session.participants.map((participant) => ({
           id: participant.id,
           name: participant.name,

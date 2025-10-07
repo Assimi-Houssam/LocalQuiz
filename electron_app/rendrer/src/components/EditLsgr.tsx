@@ -168,10 +168,10 @@ const UpdateParticipant: React.FC<UpdateParticipantProps> = ({
 
             <div className="space-y-2 grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* name */}
-              {renderField("name", "participant name", formData.name, "text")}
+              {renderField("name", "participant nom", formData.name, "text")}
 
               {/* company */}
-              {renderField("company", "Company", formData.company, "text")}
+              {renderField("company", "entreprise", formData.company, "text")}
               {/* cin */}
               {renderField("cin", "CIN", formData.cin, "text")}
               {/* motif */}
