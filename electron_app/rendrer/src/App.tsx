@@ -103,10 +103,10 @@ function App() {
     if (window.api?.syncNow) {
       window.api.syncNow().then((response) => {
         if (response.success) {
-          toast.success("Synchronisation réussie.");
+          toast.success("Synchronisation réussie." + (response.message || ""));
         } else {
           toast.error(
-            response.message + " hhh" || "Échec de la synchronisation."
+            response.message || "Échec de la synchronisation."
           );
         }
       });

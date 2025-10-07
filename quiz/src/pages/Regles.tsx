@@ -40,9 +40,7 @@ export default function Regles({
   regleIndex,
   onRuleComplete,
   rule,
-  arabic,
 }: Props) {
-  let rules = questions;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
