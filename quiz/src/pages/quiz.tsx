@@ -32,8 +32,6 @@ function Quiz({ langue }: { langue: string }) {
   const [rules, setRules] = useState<Answer[][]>(() =>
     QUESTIONS_PER_RULE1.map((count) => Array(count).fill(false))
   );
-  const [retrycount, setRetrycount] = useState(0);
-  const [retry, setRetry] = useState(false);
   const [_dfine, setDefine] = useState<define>({
     name: "",
     company: "",
@@ -134,15 +132,6 @@ function Quiz({ langue }: { langue: string }) {
     });
   };
 
-  const handleretry = (result: boolean) => {
-    if (retrycount < 3 && !result) {
-      console.log("Retrying... attempt", retrycount + 1);
-      setRetrycount(retrycount + 1);
-      setRetry(true);
-      return true;
-    }
-    return false;
-  };
 
   const handleRuleComplete = async (
     updatedrules: Answer[][]
@@ -161,8 +150,6 @@ function Quiz({ langue }: { langue: string }) {
       const otherqcmResult =
         result.length >= 20 && result.slice(10, 20).every((r) => r === true);
         console.log("LSGR Result:", otherqcmResult);
-      if ( handleretry(otherqcmResult))
-          return;
       const payload = {
         sessionId: myParam,
         define: _dfine,
@@ -199,21 +186,6 @@ function Quiz({ langue }: { langue: string }) {
   } 
 
 
-  if (retry) {
-    return (
-      <div className="p-4 flex justify-center items-center min-h-screen">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg text-center">
-        <div className="text-xl font-bold flex">
-          {langue === "ar"
-            ? "فشلت في الإجابة على السؤال. يرجى المحاولة مرة أخرى."
-            : "Vous avez échoué à répondre à la question. Veuillez réessayer."}
-        </div>
-        <button className=" m-6 p-2 border-2 rounded-2xl bg-orange-500 text-white hover:bg-orange-600 "
-        onClick={() => {setRetry(false) ; setCurrentRuleIndex(10)}}> {langue === "ar" ? "إعادة المحاولة" : "Réessayer"}</button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <>
