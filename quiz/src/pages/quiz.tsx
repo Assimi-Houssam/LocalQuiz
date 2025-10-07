@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Regles from "../pages/Regles";
 import Define from "../pages/Define";
 import { choices_ar, choices_fr } from "../utils/Corected1";
@@ -38,7 +38,7 @@ function Quiz({ langue }: { langue: string }) {
     cin: "",
     motif: "",
   });
-  const [currentRuleIndex, setCurrentRuleIndex] = useState(-1);
+  const [currentRuleIndex, setCurrentRuleIndex] = useState(18);
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
@@ -67,6 +67,7 @@ function Quiz({ langue }: { langue: string }) {
     "lsgr9",
     "lsgr10",
   ] as const;
+  const submittedRef = useRef(false);
   
 
   useEffect(() => {
@@ -136,11 +137,14 @@ function Quiz({ langue }: { langue: string }) {
   const handleRuleComplete = async (
     updatedrules: Answer[][]
   ) => {
+    if ( finished || submittedRef.current ) return;
     // Move to next rule if available
     if (currentRuleIndex < QUESTIONS_PER_RULE1.length - 1) {
       setCurrentRuleIndex(currentRuleIndex + 1);
       console.log("Moving to next rule:", currentRuleIndex);
     } else {
+      setfinished(true);
+      submittedRef.current = true;
       console.log("All rules completed, submitting results...");
       const result = updatedrules.map((rule) =>
         rule.every((ans) => ans === true)
@@ -149,7 +153,6 @@ function Quiz({ langue }: { langue: string }) {
         result.length >= 10 && result.slice(0, 10).every((r) => r === true);
       const otherqcmResult =
         result.length >= 20 && result.slice(10, 20).every((r) => r === true);
-        console.log("LSGR Result:", otherqcmResult);
       const payload = {
         sessionId: myParam,
         define: _dfine,
@@ -157,23 +160,14 @@ function Quiz({ langue }: { langue: string }) {
         lsgrResult: lsgrresult ,
         otherqcmResult : otherqcmResult
       };
+      console.log("finished: ", finished);
       await fetch(`${url}/submit-result`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
-      })
-        .then(async (response) => {
-          if (response.status === 200) {
-
-          } 
-        })
-        .catch((err) => {
-          console.error("Network or server error", err);
-        });
-      console.log("All rules completed!");
-      setfinished(true);
+      });
     }
   };
 
@@ -206,7 +200,7 @@ function Quiz({ langue }: { langue: string }) {
           rule={rules}
           arabic={langue === "ar"}
         />
-      ) : currentRuleIndex < 20 && !finished ? (
+      ) : currentRuleIndex < 20 && currentRuleIndex > 9 && !finished ? (
        <Qcm
          setAnswer={setAnswer}
          questions={rules[currentRuleIndex]}

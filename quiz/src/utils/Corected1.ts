@@ -1092,7 +1092,7 @@ export const choices_ar = [
       questionNumber: 6,
       imageUrl: "",
       choice: [
-        { id: "a", text: "بِجوار المختبر المتالورجي (المدرفلة)", isCorrect: true },
+        { id: "a", text: "بِجوار المختبر المتالورجي ", isCorrect: true },
         { id: "b", text: "بجوار غرفة تبديل الملابس", isCorrect: false },
         { id: "c", text: "بجوار مقر إدارة الكسّارة", isCorrect: true },
         { id: "d", text: "بجوار مبنى إدارة موقع LJORF", isCorrect: true },
