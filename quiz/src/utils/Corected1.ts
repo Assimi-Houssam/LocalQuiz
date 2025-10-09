@@ -1093,10 +1093,10 @@ export const choices_ar = [
       imageUrl: "",
       choice: [
         { id: "a", text: "بِجوار المختبر المتالورجي ", isCorrect: true },
-        { id: "b", text: "بجوار غرفة تبديل الملابس", isCorrect: false },
+        { id: "b", text: "بجوار غرفة تبديل الملابس", isCorrect: true },
         { id: "c", text: "بجوار مقر إدارة الكسّارة", isCorrect: true },
         { id: "d", text: "بجوار مبنى إدارة موقع LJORF", isCorrect: true },
-        { id: "f", text: "بجوار إدارة موقع LJORF", isCorrect: false },
+        { id: "f", text: "بجوار إدارة موقع LJORF", isCorrect: true },
         { id: "g", text: "المخزن", isCorrect: false },
         { id: "h", text: "نقطة الحراسة", isCorrect: false },
       ],

@@ -38,7 +38,7 @@ function Quiz({ langue }: { langue: string }) {
     cin: "",
     motif: "",
   });
-  const [currentRuleIndex, setCurrentRuleIndex] = useState(18);
+  const [currentRuleIndex, setCurrentRuleIndex] = useState(-1);
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
@@ -70,12 +70,7 @@ function Quiz({ langue }: { langue: string }) {
   const submittedRef = useRef(false);
   
 
-  useEffect(() => {
-    console.log("Current Rule:", rules);
-  }, []);
-
   const fetchData = async (data: define) => {
-    console.log("Fetching data with define:", data)
     setDefine(data);
     setCurrentRuleIndex(0);
     try {
@@ -99,21 +94,18 @@ function Quiz({ langue }: { langue: string }) {
           }
         });
         const otherqcmdata = respData.otherqcm[0];
-        console.log("Other QCM data:", otherqcmdata);
         otherqcmColumns.forEach((column, index) => {
           if (otherqcmdata[column] === true) {
-            console.log(`Other QCM ${column} is true at index ${index}`);
             rulestemp[index + 10].fill(true);
           }
         });
         setRules(rulestemp);
         setLoading(false);
-        console.log("Fetched and updated rules:", rules);
       } else {
         setLoading(false);
       }
     } catch (err) {
-      console.error("Network or server error", err);
+      console.error("Network or server error");
     }
   };
 
@@ -141,11 +133,9 @@ function Quiz({ langue }: { langue: string }) {
     // Move to next rule if available
     if (currentRuleIndex < QUESTIONS_PER_RULE1.length - 1) {
       setCurrentRuleIndex(currentRuleIndex + 1);
-      console.log("Moving to next rule:", currentRuleIndex);
     } else {
       setfinished(true);
       submittedRef.current = true;
-      console.log("All rules completed, submitting results...");
       const result = updatedrules.map((rule) =>
         rule.every((ans) => ans === true)
       );
@@ -160,7 +150,6 @@ function Quiz({ langue }: { langue: string }) {
         lsgrResult: lsgrresult ,
         otherqcmResult : otherqcmResult
       };
-      console.log("finished: ", finished);
       await fetch(`${url}/submit-result`, {
         method: "POST",
         headers: {
