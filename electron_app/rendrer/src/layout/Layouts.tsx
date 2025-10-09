@@ -1,5 +1,6 @@
 import logo1 from "../assets/logo1.png";
 import { useState } from "react";
+import { Footer } from "./Footer";
 
 interface NavbarProps {
   onCreateSession?: () => void;
@@ -267,6 +268,9 @@ export default function Navbar({
         {/* Page Content */}
         <div className="flex-1 overflow-hidden">{children}</div>
       </div>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

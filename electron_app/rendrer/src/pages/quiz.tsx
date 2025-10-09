@@ -41,8 +41,7 @@ function Quiz() {
         const next = prev + 1;
         return next;
       });
-    } else {
-    }
+    } 
   };
 
   const handleRulePrevious = () => {

@@ -156,6 +156,10 @@ async function startHttpServer(HTTP_PORT, QUIZ_DIST) {
         where: { id: session.id },
         data: { synced : false },
       });
+      await prisma.participant.update({
+        where: { id: participant.id },
+        data: { synced : false },
+      });
     }
       return res.json({ ok: true });
     } catch (err) {

@@ -18,9 +18,8 @@ function broadcast(channel, payload) {
 
 function startCron() {
   if (task) return;
-  // run every 2 minutes:
   task = cron.schedule(
-    "*/15 * * * *",
+    "*/30 * * * *",
     async () => {
       try {
         const check = await performSync();
@@ -28,7 +27,6 @@ function startCron() {
           notifyAuthRequired({reason: check.message || "Authentication required"});
         }
         await performClean();
-        broadcast("cron-success", { message: "Cron job completed successfully" });
       } catch (err) {
         broadcast("cron-error", { error: String(err) });
       }

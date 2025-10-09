@@ -58,7 +58,6 @@ function App() {
   const handleSyncNow = () => {
     if (window?.api?.isloggedin) {
       window.api.isloggedin().then((response) => {
-        console.log("Login status for sync:", response);
         if (!response.logged_in) {
           toast.error("Vous devez être connecté pour synchroniser.");
           setNeedlogin(true);

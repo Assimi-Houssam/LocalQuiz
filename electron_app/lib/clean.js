@@ -3,7 +3,6 @@ const { getPrisma } = require("./database");
 async function performClean() {
   try {
     const prisma = getPrisma();
-    // Delete old sessions (e.g., older than 7 days)
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - 7);
     const deleted = await prisma.session.deleteMany({

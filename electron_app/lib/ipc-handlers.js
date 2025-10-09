@@ -86,7 +86,7 @@ function setupIpcHandlers() {
         serverUrl: serverurl,
       };
     } catch (error) {
-      console.error("❌ Error getting session QR:", error);
+      console.error(" Error getting session QR:", error);
       throw error;
     }
   });
@@ -219,12 +219,11 @@ function setupIpcHandlers() {
             userId: response.data.userId || null,
           },
         });
+        await performSync();
         return { success: true };
       }
     } catch (error) {
       console.error("Login error:", error.message);
-      // if server down  or no conection  return it for a toast
-      // if mdp and username wrong return somthing so  he can try again
     }
   });
 
@@ -277,7 +276,11 @@ function setupIpcHandlers() {
       const { id, name, company, cin, motif } = payload;
       const participant = await prisma.participant.update({
         where: { id: id },
-        data: { name, company, cin, motif },
+        data: { name, company, cin, motif , synced: false},
+      });
+      await prisma.session.update({
+        where: { id: participant.sessionId },
+        data: { synced: false },
       });
       return { success: true, participant };
     } catch (error) {
