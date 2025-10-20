@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Regles from "../pages/Regles";
 import Define from "../pages/Define";
 import { choices_ar, choices_fr } from "../utils/Corected1";
@@ -11,7 +11,7 @@ export type Answer = boolean | null;
 
 type Motif =
   | ""
-  | "Nouveau recrue"
+  | "Nouvelle recrue"
   | "recyclage"
   | "Soutraitant"
   | "anapec"

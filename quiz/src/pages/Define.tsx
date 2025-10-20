@@ -2,7 +2,7 @@ import { useState } from "react";
 
 type Motif =
   | ""
-  | "Nouveau recrue"
+  | "Nouvelle recrue"
   | "recyclage"
   | "Soutraitant"
   | "anapec"
@@ -30,7 +30,7 @@ export default function Define({ onStart }: Props) {
   const motifOptions: Motif[] = [
     "",
     "recyclage",
-    "Nouveau recrue",
+    "Nouvelle recrue",
   ];
 
   const motifOptionsExtern: Motif[] = ["", "anapec", "interimaire", "Soutraitant"];
@@ -88,7 +88,7 @@ export default function Define({ onStart }: Props) {
         >
           <option value="">-- select company --</option>
           <option value="sonasid">sonasid</option>
-          <option value="extern">extern</option>
+          <option value="extern">externe</option>
         </select>
         {(form.company === "extern" ||
           (form.company !== "" && form.company !== "sonasid")) && (
