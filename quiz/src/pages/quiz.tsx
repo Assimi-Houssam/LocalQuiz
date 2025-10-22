@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import Regles from "../pages/Regles";
 import Define from "../pages/Define";
 import { choices_ar, choices_fr } from "../utils/Corected1";
-
 import { titles_ar, titles_fr } from "../utils/titles";
 import Qcm from "./Qcm";
+import { api } from "../utils/axios";
 
 export type Answer = boolean | null;
 
@@ -42,7 +42,6 @@ function Quiz({ langue }: { langue: string }) {
   const [loading, setLoading] = useState(false);
   const urlParams = new URLSearchParams(window.location.search);
   const myParam = urlParams.get("sessionId");
-  const url = window.location.origin;
   const otherqcmColumns = [
     "qcm1",
     "qcm2",
@@ -79,21 +78,17 @@ function Quiz({ langue }: { langue: string }) {
         sessionId: myParam,
         define: data,
       };
-      const response = await fetch(`${url}/participant-info`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await api.post(`lsgr/fetch-previous/`, payload);
       if (response.status === 200) {
-        const respData = await response.json();
-        const lsgrdata = respData.lsgr[0];
+        const respData = response.data;
+        const lsgrdata = respData.last_lsgr;
         const rulestemp = [...rules];
         lsgrcolumns.forEach((column, index) => {
           if (lsgrdata[column] === true) {
             rulestemp[index].fill(true);
           }
         });
-        const otherqcmdata = respData.otherqcm[0];
+        const otherqcmdata = respData.last_otherqcm;
         otherqcmColumns.forEach((column, index) => {
           if (otherqcmdata[column] === true) {
             rulestemp[index + 10].fill(true);
@@ -102,10 +97,11 @@ function Quiz({ langue }: { langue: string }) {
         setRules(rulestemp);
         setLoading(false);
       } else {
+
         setLoading(false);
       }
     } catch (err) {
-      console.error("Network or server error");
+      setLoading(false);
     }
   };
 
@@ -150,13 +146,7 @@ function Quiz({ langue }: { langue: string }) {
         lsgrResult: lsgrresult ,
         otherqcmResult : otherqcmResult
       };
-      await fetch(`${url}/submit-result`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      await api.post(`lsgr/submit-result/`, payload);
     }
   };
 

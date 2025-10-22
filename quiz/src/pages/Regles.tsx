@@ -47,9 +47,7 @@ export default function Regles({
   useEffect(() => {
     function check() {
       setIsLoading(true);
-      console.log("Checking questions:", questions);
       if (questions.every((q) => q === true)) {
-        console.log("All questions answered correctly");
         setIsLoading(false);
         onRuleComplete?.(rule);
       }

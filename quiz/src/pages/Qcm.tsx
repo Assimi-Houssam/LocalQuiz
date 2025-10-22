@@ -47,7 +47,6 @@ export default function Qcm({
   useEffect(() => {
     function check(){
       setIsLoading(true);
-      console.log("Checking questions:", questions);
       if (questions.every((q) => q === true)) {
         onRuleComplete?.(rule);
         return;
