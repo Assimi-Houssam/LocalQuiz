@@ -22,9 +22,9 @@ export default function About({ cancel }: { cancel: () => void }) {
 
         <h2 className="text-2xl font-bold mb-4">Contact</h2>
         <p className="mb-4">
-          Visit my <a href="https://www.linkedin.com/in/houssam-assimi-a3a143302/" target="_blank" rel="noopener noreferrer" className="underline text-blue-600">LinkedIn</a> for more information.
-          © 2025 Houssam Assimi All rights reserved. 
+          © 2025 Houssam Assimi  
           <p>email: assimihousssam@gmail.com</p>
+          <p> Visit my portfolio at <a href="https://Assimi-houssam.com" target="_blank" rel="noopener noreferrer" className="underline text-blue-600">Assimi-houssam.com</a></p>
         </p>
 
         <div className="mt-4 text-right">

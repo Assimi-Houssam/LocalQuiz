@@ -1,9 +1,8 @@
-const { BrowserWindow, nativeImage, app } = require("electron");
+const { BrowserWindow, nativeImage, app, shell } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { debugLog, getDebugLogs } = require("./debug");
 const { getServerUrl } = require("./server");
-
 
 // App icon setup
 function setupAppIcon() {
@@ -19,7 +18,6 @@ function setupAppIcon() {
     }
   }
 
-  // On Windows ensure AppUserModelId is set for proper taskbar/icon behaviour
   if (process.platform === "win32") {
     try {
       app.setAppUserModelId("com.localquizhub.app");
@@ -55,17 +53,11 @@ async function createWindow() {
     loadUrl = "about:blank";
   }
 
-
   //1280×720 or 1366x768
   const win = new BrowserWindow({
     width: 1366,
     height: 768,
     titleBarStyle: "hidden",
-    // titleBarOverlay: {
-    //   color: "#2f2f2f",
-    //   symbolColor: "#ded5d5",
-    //   height: 44,
-    // },
     resizable: false,
     maximizable: true,
     minimizable: true,
@@ -81,39 +73,81 @@ async function createWindow() {
 
   win.setResizable(false);
 
-  // Remove menu bar (File, Edit, View, etc.)
   win.setMenuBarVisibility(false);
   win.setAutoHideMenuBar(true);
 
+  // Prevent new windows from opening (target="_blank" links)
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    shell
+      .openExternal(url)
+      .catch((e) => console.error("Failed to open external URL:", e));
+    return { action: "deny" };
+  });
+
+  win.webContents.on("will-navigate", (event, url) => {
+    const currentUrl = win.webContents.getURL();
+    const serverUrl = getServerUrl();
+
+    const isInternal =
+      url.startsWith("file://") ||
+      (serverUrl && url.startsWith(serverUrl)) ||
+      url.startsWith("about:") ||
+      url === currentUrl;
+
+    if (!isInternal) {
+      event.preventDefault();
+      shell
+        .openExternal(url)
+        .catch((e) => console.error("Failed to open external URL:", e));
+    }
+  });
+
   // Add keyboard shortcuts for debugging
   win.webContents.on("before-input-event", (event, input) => {
-    // F12 to toggle DevTools
-    if (
-      input.key === "F12" &&
-      (process.env.NODE_ENV === "development" || process.env.DEV === "1")
-    ) {
+    const isDev =
+      process.env.NODE_ENV === "development" || process.env.DEV === "1";
+
+    // F12 opens DevTools only in development
+    if (input.key === "F12" && isDev) {
       win.webContents.toggleDevTools();
+      return;
     }
-    // Ctrl+Shift+D to open debug logs
-    if (input.control && input.shift && input.key.toLowerCase() === "d") {
-      win.webContents.send("show-debug-panel");
+
+    const opensDevToolsShortcut =
+      (input.control && input.shift && input.key.toLowerCase() === "i") ||
+      (input.meta && input.alt && input.key.toLowerCase() === "i");
+
+    if (opensDevToolsShortcut) {
+      if (isDev) {
+        // allow in development
+        win.webContents.toggleDevTools();
+      } else {
+        // prevent default and stop propagation in production
+        event.preventDefault();
+        event.stopPropagation && event.stopPropagation();
+      }
+      return;
     }
-    // Ctrl+Shift+R to reload (useful for debugging)
+
+    // Ctrl+Shift+R to reload (useful for debugging) - allowed only in dev
     if (input.control && input.shift && input.key.toLowerCase() === "r") {
-      win.reload();
+      if (isDev) {
+        win.reload();
+      } else {
+        event.preventDefault();
+      }
     }
   });
 
   // Only open DevTools in development
   if (process.env.NODE_ENV === "development" || process.env.DEV === "1") {
-    win.webContents.openDevTools({ mode: "undocked" });
+    win.webContents.openDevTools({ mode: "undocked", activate: false });
   }
 
   // Send debug logs to renderer when ready
-  win.webContents.once("did-finish-load", () => {
-    win.webContents.send("initial-debug-logs", getDebugLogs());
-  });
-
+  // win.webContents.once("did-finish-load", () => {
+  //   win.webContents.send("initial-debug-logs", getDebugLogs());
+  // });
 
   await win.loadURL(loadUrl);
   mainWindow = win;
@@ -123,7 +157,6 @@ async function createWindow() {
 function getMainWindow() {
   return mainWindow;
 }
-
 
 module.exports = {
   createWindow,

@@ -253,9 +253,7 @@ export default function LsjrTable({ sessionId }: { sessionId: string }) {
                     }}
                   >
                     <div
-                      className={`px-2 py-1 rounded text-xs font-bold  ${getCellStyle(
-                        row.otherqcm[0].result
-                      )}`}
+                      className={`px-2 py-1 rounded text-xs font-bold  ${percentage(row.otherqcm[0]) >=70 ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`}
                     >
                       {`${percentage(row.otherqcm[0])}%`}
                     </div>
