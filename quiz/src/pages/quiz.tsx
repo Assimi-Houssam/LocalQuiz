@@ -97,7 +97,6 @@ function Quiz({ langue }: { langue: string }) {
         setRules(rulestemp);
         setLoading(false);
       } else {
-
         setLoading(false);
       }
     } catch (err) {
