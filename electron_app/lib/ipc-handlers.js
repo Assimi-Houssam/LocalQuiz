@@ -1,11 +1,11 @@
-const { ipcMain, app } = require("electron");
+const { ipcMain, app, dialog } = require("electron");
 const { debugLog, getDebugLogs, clearDebugLogs } = require("./debug");
 const { getPrisma } = require("./database");
 const { getServerUrl } = require("./server");
-const axios = require("axios");
-const { performSync } = require("./sync");
-const { notifyAuthRequired } = require("./notifyAuthRequired");
 const { getMainWindow } = require("./window");
+const exceljs = require("exceljs");
+const path = require("path");
+const { clearLine } = require("readline");
 
 function setupIpcHandlers() {
   // Session management
@@ -130,6 +130,23 @@ function setupIpcHandlers() {
     }
   });
 
+  // need preload
+  ipcMain.handle('delete-session', async (ev, sessionId) => {
+    const prisma = getPrisma();
+    if (!prisma) {
+      throw new Error("Database not available");
+    }
+    try {
+      await prisma.session.delete({
+        where: { sessionId: sessionId },
+      });
+      return { success: true };
+    } catch (error) {
+      console.error("Error deleting session:", error);
+      return { success: false, message: error.message };
+    }
+  });
+
   // Get participants for a specific session
   ipcMain.handle("get-participants", async (ev, sessionId) => {
     const prisma = getPrisma();
@@ -159,111 +176,6 @@ function setupIpcHandlers() {
     }
   });
 
-  // Server info handler
-  ipcMain.handle("server-info", async (ev, serverUrl) => {
-    try {
-      const prisma = getPrisma();
-      if (!prisma) {
-        throw new Error("Database not available");
-      }
-      if (!serverUrl || typeof serverUrl !== "string" || !serverUrl.trim()) {
-        throw new Error("Invalid server URL");
-      }
-      let user = await prisma.user.findFirst();
-      if (!user) {
-        user = await prisma.user.create({ data: {} });
-      }
-      user = await prisma.user.update({
-        where: { id: user.id },
-        data: { url: serverUrl },
-      });
-      return {
-        success: true,
-      };
-    } catch (error) {
-      throw error;
-    }
-  });
-
-  ipcMain.handle("login", async (ev, email, password) => {
-    const prisma = getPrisma();
-    if (!prisma) {
-      throw new Error("Database not available");
-    }
-    try {
-      const user = await prisma.user.findFirst();
-      if (!user || !user.url || !user.id) {
-        return {
-          success: false,
-          message: "No user found. Please set up first.",
-        };
-      }
-      const response = await axios.post(
-        `${user.url}/api/auth/local/`,
-        {
-          email: email,
-          password: password,
-        },
-        {
-          headers: { "Content-Type": "application/json" },
-          timeout: 7000,
-        }
-      );
-      if (response.data && response.data.token) {
-        await prisma.user.update({
-          where: { id: user.id },
-          data: {
-            token: response.data.token,
-            teacher: response.data.teacher || null,
-            site: response.data.Site || null,
-            userId: response.data.userId || null,
-          },
-        });
-        await performSync();
-        return { success: true };
-      }
-    } catch (error) {
-      console.error("Login error:", error.message);
-    }
-  });
-
-  ipcMain.handle("logout", async (ev) => {
-    const prisma = getPrisma();
-    if (!prisma) {
-      throw new Error("Database not available");
-    }
-    try {
-      let user = await prisma.user.findFirst();
-      if (!user) {
-        return { success: false, message: "No user logged in" };
-      }
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { token: null, site: null, teacher: null, userId: null},
-      });
-      return { success: true };
-    } catch (error) {
-      throw error;
-    }
-  });
-
-  // this will change to send  req to server to check if logged in
-  ipcMain.handle("is-logged-in", async (ev) => {
-    const prisma = getPrisma();
-    if (!prisma) {
-      throw new Error("Database not available");
-    }
-    try {
-      let user = await prisma.user.findFirst();
-      if (user && user.token) {
-        return { logged_in: true };
-      } else {
-        return { logged_in: false };
-      }
-    } catch (error) {
-      throw error;
-    }
-  });
 
   
   ipcMain.handle('update-participant', async (ev, payload) => {
@@ -278,10 +190,6 @@ function setupIpcHandlers() {
         where: { id: id },
         data: { name, company, cin, motif , synced: false},
       });
-      await prisma.session.update({
-        where: { id: participant.sessionId },
-        data: { synced: false },
-      });
       return { success: true, participant };
     } catch (error) {
       console.error("Error updating participant:", error);
@@ -289,17 +197,132 @@ function setupIpcHandlers() {
     }
 
   });
-  
-  ipcMain.handle("sync-now",  async (ev) => {
 
-    const data = await performSync()
-    if ( data && data.success === false && data.authError) {
-      // send an event to the renderer to logout and try login
-      notifyAuthRequired({reason: data.message || "Authentication required"});
+  // need preload
+  ipcMain.handle('delete-participant', async (ev, participantId) => {
+    
+    const prisma = getPrisma();
+    if (!prisma) {
+      throw new Error("Database not available");
     }
-    return data
+    try {
+      const participant = await prisma.participant.delete({
+        where: { id: participantId },
+      });
+      return { success: true };
+    } catch (error) {
+      console.error("Error deleting participant:", error);
+      return { success: false, message: error.message };
+    }
   });
 
+  ipcMain.handle('export', async (ev, sessionId) => {
+    const prisma = getPrisma()
+    if (!prisma ){
+      throw new Error("Database not available");
+    }
+      try{
+        const session = await prisma.session.findUnique({
+        where: { sessionId: sessionId },
+        include: { participants: { include: { results: { orderBy: { createdAt: "desc" } }, otherqcm: { orderBy: { createdAt: "desc" } } } } },
+      });
+      if (!session){
+        throw new Error("this session not available")
+      };
+      const participants = session.participants.map((p) => ({
+        id: p.id,
+        name: p.name,
+        company: p.company,
+        cin: p.cin,
+        motif: p.motif,
+        results: p.results,
+        otherqcm: p.otherqcm,
+      }));
+    const win = getMainWindow();
+    if (!win){
+      throw new Error("Main window not available")
+    }
+      const result = await dialog.showSaveDialog(win, {
+        title: "Save Excel File",
+        defaultPath: `session-${sessionId}.xlsx`,
+        filters: [
+          { name: "Excel Files", extensions: ["xlsx"] },
+          { name: "All Files", extensions: ["*"] },
+        ],
+      });
+      if (result.canceled) {
+        return { success: false, message: "Export cancelled by user" };
+      }
+      const outputPath = result.filePath;
+      if (!outputPath) {
+        return { success: false, message: "No file path selected" };
+      }
+      console.log("Selected file path for export:", outputPath);
+      const templatePath = app.isPackaged
+      ? path.join(process.resourcesPath, "assets", "temp.xlsx")
+      : path.join(__dirname, "..", "assets", "temp.xlsx");
+
+      const wb = new exceljs.Workbook();
+      await wb.xlsx.readFile(templatePath);
+      const ws = wb.worksheets[0];
+      if (!ws) {
+        throw new Error("Template worksheet not found");
+        }
+      const startRow = 8;
+      
+      for (let i = 0; i < participants.length; i++) {
+        const p = participants[i];
+        const row = ws.getRow(startRow + i);
+        row.getCell(1).value = p.name;
+        row.getCell(2).value = p.cin;
+        row.getCell(3).value = p.motif;
+        row.getCell(4).value = p.company;
+        const r0 = p.results?.[0];
+        for (let n = 1; n <= 10; n++) {
+        const key = `lsgr${n}`;
+        const v = r0 ? r0[key] : null; // true/false/null
+        const cell = row.getCell(4 + n); // 5..14
+
+        cell.value = v === null || v === undefined ? "" : (v ? "OK" : "NOK");
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: v ? "FF00FF00" : "FFFF0000" },
+        };
+        cell.alignment = { vertical: "middle", horizontal: "center" };
+      }
+      const q0 = p.otherqcm?.[0];
+      for (let n = 1; n <= 10; n++) {
+        const key = `qcm${n}`;
+        const v = q0 ? q0[key] : null;
+        const cell = row.getCell(14 + n)
+        cell.value = v === null || v === undefined ? "" : (v ? "OK" : "NOK");
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: v ? "FF00FF00" : "FFFF0000" },
+        };
+        cell.alignment = { vertical: "middle", horizontal: "center" };
+        }
+        row.eachCell((c) => {
+        c.border = {
+          top: { style: "thin", color: { argb: "FF000000" } },
+          left: { style: "thin", color: { argb: "FF000000" } },
+          bottom: { style: "thin", color: { argb: "FF000000" } },
+          right: { style: "thin", color: { argb: "FF000000" } },
+        };
+      });
+
+      }
+
+      await wb.xlsx.writeFile(outputPath);
+      return { success: true, filePath: outputPath, };
+      // give this data to a service that will write excel
+      }catch (e){
+        throw new Error(e)
+
+      }
+  });
 
 
   ipcMain.handle('close-app', async (ev) => {
@@ -323,6 +346,7 @@ function setupIpcHandlers() {
       }
     }
   });
+
 
 
 

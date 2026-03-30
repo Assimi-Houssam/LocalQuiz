@@ -43,15 +43,14 @@ declare global {
       getSession: (
         sessionId: string
       ) => Promise<{  sessionId : string  , serverUrl: string , ok : boolean }>;
-      server_info: (serverUrl : string ) => Promise<{ success: boolean; }>;
-      loggedout: () => Promise<{success: boolean;}>;
-      isloggedin: () => Promise<{logged_in: boolean;}>;
-      login: (email: string, password: string) => Promise<{success: boolean; message?: string;}>;
-      syncNow: () => Promise<{success: boolean; message?: string;}>;
-      onAuthRequired: (callback: (payload: { reason?: string } | any) => void) => () => void;
+      deleteSession: (sessionId: string) => Promise<{ success: boolean }>;
+      
+      
       getParticipant(sessionId: string): Promise<any>;
       updateParticipant(payload: { id: string; name: string; company: string; cin: string; motif: string; }): Promise<any>;
-
+      deleteParticipant(participantId: string) : Promise<{success : boolean}>;
+      exportSession: (sessionId: string) => Promise<{ success: boolean; filePath?: string }>;
+      
       //bare title handling
       closeApp: () => Promise<void>;
       minimizeApp: () => Promise<void>;

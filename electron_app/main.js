@@ -1,6 +1,5 @@
 require("dotenv").config();
 const { app } = require("electron");
-const {startCron, stopCron} = require("./lib/cronjob");
 const path = require("path");
 
 // Import our modular components
@@ -43,7 +42,6 @@ app.whenReady().then(async () => {
     setupIpcHandlers();
     const serverResult = await startHttpServer(HTTP_PORT, QUIZ_DIST);
     await createWindow();
-    startCron();
   } catch (err) {
     // Show error dialog in packaged app
     if (app.isPackaged) {
@@ -58,7 +56,6 @@ app.whenReady().then(async () => {
 
 app.on("before-quit", async () => {
   try {
-    stopCron();
     closeHttpServer();
     stopViteDevServer();
     await disconnectPrisma();

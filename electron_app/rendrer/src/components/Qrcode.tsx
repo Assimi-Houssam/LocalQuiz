@@ -79,7 +79,7 @@ const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({
         <p
           className={`text-gray-600 ${isFullscreen ? "text-xl" : "text-base"}`}
         >
-          {sessionData.sessionName}
+          {sessionData.serverUrl}/?sessionId={sessionData.sessionId}
         </p>
         <p
           className={`text-gray-500 font-mono ${

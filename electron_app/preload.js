@@ -4,21 +4,14 @@ contextBridge.exposeInMainWorld("api", {
   createSession: (name) => ipcRenderer.invoke("create-session", name),
   getSessions: (opts) => ipcRenderer.invoke("get-sessions", opts),
   getSession: (sessionId) => ipcRenderer.invoke("session-qr", sessionId),
+  deleteSession: (sessionId) => ipcRenderer.invoke("delete-session", sessionId),
   getParticipant: (sessionId) =>
     ipcRenderer.invoke("get-participants", sessionId),
-  server_info: (serverUrl) => ipcRenderer.invoke("server-info", serverUrl),
-  getSystemInfo: () => ipcRenderer.invoke("get-system-info"),
-  loggedout: () => ipcRenderer.invoke("logout"),
-  isloggedin: () => ipcRenderer.invoke("is-logged-in"),
-  login: (email, password) => ipcRenderer.invoke("login", email, password),
-  syncNow: () => ipcRenderer.invoke("sync-now"),
-  onAuthRequired: (callback) => {
-    const listener = (event, payload) => { try {callback(payload)}catch(err){} };
-    ipcRenderer.on("auth-required", listener);
-    return () => ipcRenderer.removeAllListeners("auth-required", listener);
-  },
   updateParticipant: (payload) => ipcRenderer.invoke('update-participant', payload),
-  
+  deleteParticipant: (participantId) => ipcRenderer.invoke('delete-participant', participantId),
+  // need to add  export way for both graphs and excel 
+
+  exportSession: (sessionId) => ipcRenderer.invoke('export', sessionId),
 
   //bare title handling
   closeApp: () => ipcRenderer.invoke("close-app"),

@@ -19,6 +19,8 @@ export default function SessionTable({ onSessionClick }: Props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(true);
   const [showQR, setShowQRCode] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteSessionId, setDeleteSessionId] = useState<string | null>(null);
   const [sessionData, _setSessionData] = useState<{
     sessionName: string;
     sessionId: string;
@@ -137,6 +139,32 @@ export default function SessionTable({ onSessionClick }: Props) {
     return range;
   };
 
+  const deleteSession = async (sessionId: string) => {
+    if (window.api && typeof window.api.deleteSession === "function") {
+      try {
+        await window.api.deleteSession(sessionId);
+        // Refresh sessions after deletion
+        handleFilterChange();
+      } catch (error) {
+        console.error("Error deleting session:", error);
+      }
+    }
+  }
+  const exportSession = async (sessionId: string) => {
+    if (window.api && typeof window.api.exportSession === "function") {
+      try {
+        const result = await window.api.exportSession(sessionId);
+        if (result.success) {
+          alert(`Session exported successfully to ${result.filePath}`);
+        } else {
+          alert("Failed to export session");
+        }
+      } catch (error) {
+        console.error("Error exporting session:", error);
+      }
+    }
+  };
+
   useEffect(() => {
     if (!showQR) return;
     const onKey = (e: KeyboardEvent) => {
@@ -243,6 +271,8 @@ export default function SessionTable({ onSessionClick }: Props) {
                   {formatDate(session.createdAt)}
                 </td>
                 <td className="border border-gray-300 px-4 py-3 text-gray-700">
+                  <div className="flex gap-2">
+
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -250,14 +280,68 @@ export default function SessionTable({ onSessionClick }: Props) {
                     }}
                     className="px-3 py-1 bg-orange-400 text-white rounded hover:bg-orange-500 transition-all duration-200"
                   >
-                    show QR Code
+                    QR
                   </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      exportSession(session.sessionId);
+
+                    }}
+                    className="px-3 py-1 bg-orange-400 text-white rounded hover:bg-orange-500 transition-all duration-200"
+                  >
+                    export
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowDeleteConfirm(true);
+                      setDeleteSessionId(session.sessionId);
+                    }}
+                    className="px-3 py-1 bg-orange-400 text-white rounded hover:bg-orange-500 transition-all duration-200"
+                    >
+                    delete
+                  </button>
+                    </ div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteConfirm && (
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50"
+          onClick={() => {setShowDeleteConfirm(false); setDeleteSessionId(null);}}
+        >
+          <div
+            className="bg-white p-6 rounded-lg shadow-lg relative"
+            onClick={(e) => e.stopPropagation()} // prevent inner clicks from closing
+          >
+            <h3 className="text-lg font-semibold mb-4">Confirm Deletion</h3>
+            <p className="mb-6">Are you sure you want to delete this session?</p>
+            <div className="flex justify-end gap-4">
+              <button
+                onClick={() => {setShowDeleteConfirm(false); setDeleteSessionId(null);}}
+                className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-all duration-200"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  setShowDeleteConfirm(false);
+                  deleteSessionId && deleteSession(deleteSessionId);
+                }}
+                className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-all duration-200"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* No Results Message */}
       {sessions.length === 0 && (
