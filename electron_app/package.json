@@ -97,6 +97,10 @@
             "**/*.exe",
             "**/*.dll.node"
           ]
+        },
+         {
+        "from": "assets/temp.xlsx",
+        "to": "assets/temp.xlsx"
         }
       ]
     }

@@ -78,7 +78,7 @@ function Quiz({ langue }: { langue: string }) {
         sessionId: myParam,
         define: data,
       };
-      const response = await api.post(`lsgr/fetch-previous/`, payload);
+      const response = await api.post(`participant-info`, payload);
       if (response.status === 200) {
         const respData = response.data;
         const lsgrdata = respData.last_lsgr;
@@ -145,7 +145,7 @@ function Quiz({ langue }: { langue: string }) {
         lsgrResult: lsgrresult ,
         otherqcmResult : otherqcmResult
       };
-      await api.post(`lsgr/submit-result/`, payload);
+      await api.post(`submit-result`, payload);
     }
   };
 
